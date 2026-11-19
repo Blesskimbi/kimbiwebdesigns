@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Web Development with Bless Kimbi — Mentorship &amp; Beginner's Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#F26A1B; --orange-dark:#D9560C; --orange-soft:#FF8A45; --tint:#FEF0E7;
+    --ink:#1F1F1F; --body:#3A3A3A; --muted:#6B6B6B; --line:#ECECEC; --bg:#FFFFFF; --wa:#25D366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Poppins,system-ui,sans-serif;color:var(--body);background:var(--bg);line-height:1.7;font-size:16px}
+  a{color:var(--orange);text-decoration:none}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:20;background:#fff;border-top:5px solid var(--orange);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{font-weight:700;color:var(--ink);letter-spacing:.04em;font-size:14px}
+  .brand span{color:var(--orange)}
+  .nav{display:flex;gap:22px;font-size:13px;font-weight:500}
+  .nav a{color:var(--muted)} .nav a:hover{color:var(--orange)}
+  .nav .cta{color:#fff;background:var(--orange);padding:7px 14px;border-radius:999px}
+  .nav .cta:hover{background:var(--orange-dark);color:#fff}
+  @media(max-width:720px){.nav a:not(.cta){display:none}}
+
+  /* hero */
+  .hero{background:var(--orange);color:#fff;position:relative;overflow:hidden;padding:88px 0 96px}
+  .hero:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--orange-soft);top:-140px;right:-110px}
+  .hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--orange-dark);bottom:-150px;left:-100px}
+  .hero .wrap{position:relative;z-index:1}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.95}
+  .hero h1{font-size:clamp(40px,7vw,68px);line-height:1.05;font-weight:700;margin:14px 0 18px;color:#fff}
+  .hero p.lead{font-size:18px;font-weight:300;max-width:560px;opacity:.97}
+  .bar{width:64px;height:4px;background:#fff;margin:28px 0}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;border:2px solid transparent;cursor:pointer;font-family:inherit}
+  .btn-white{background:#fff;color:var(--orange)}
+  .btn-outline{border-color:#fff;color:#fff;background:transparent}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-wa:hover{filter:brightness(.95)}
+  .card-id{margin-top:48px;background:#fff;color:var(--ink);border-radius:14px;padding:20px 24px;max-width:520px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+  .card-id strong{color:var(--orange);font-size:18px;display:block}
+  .card-id small{color:var(--muted);font-size:13px;display:block;line-height:1.6}
+
+  /* sections */
+  section,#apply{padding:72px 0 8px;scroll-margin-top:64px}
+  #apply{padding:44px 36px}
+  .num{font-size:12px;font-weight:700;color:var(--orange);letter-spacing:.08em;text-transform:uppercase}
+  h2{font-size:clamp(28px,4vw,38px);line-height:1.2;color:var(--ink);font-weight:700;margin:6px 0 0}
+  .rule{width:44px;height:3px;background:var(--orange);margin:14px 0 22px}
+  h3{color:var(--ink);font-size:18px;font-weight:600;margin:26px 0 8px}
+  p{margin:0 0 14px}
+  .intro{font-size:18px;color:var(--ink);font-weight:400}
+  ul.dots{list-style:none;margin:6px 0 16px}
+  ul.dots li{position:relative;padding-left:22px;margin:8px 0}
+  ul.dots li:before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--orange)}
+  .callout{background:var(--tint);border-left:4px solid var(--orange);border-radius:6px;padding:18px 22px;margin:22px 0}
+  .callout b{color:var(--orange);display:block;margin-bottom:4px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  .box{border:1px solid #F4C3A3;border-top:3px solid var(--orange);border-radius:6px;padding:16px 18px;background:#fff}
+  .box b{color:var(--ink);display:block;margin-bottom:4px}
+  .box p{font-size:14.5px;margin:0}
+  blockquote{font-size:22px;color:var(--ink);font-weight:500;border-left:4px solid var(--orange);padding:6px 0 6px 20px;margin:26px 0}
+
+  /* honesty */
+  .honest{background:#1F1F1F;color:#EDEDED;border-radius:16px;padding:34px 34px 20px;margin-top:8px}
+  .honest h3{color:#fff;margin-top:0;font-size:22px}
+  .honest .pt{display:flex;gap:14px;margin:16px 0}
+  .honest .pt i{flex:0 0 30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .honest .pt b{color:#fff}
+  .honest p{font-size:15px}
+
+  /* pricing */
+  .currency{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--tint);border-radius:12px;padding:16px 20px;margin:4px 0 24px}
+  .currency label{font-weight:600;color:var(--ink);font-size:14px}
+  .currency select,.currency input{font-family:inherit;font-size:15px;padding:9px 12px;border:1px solid #E8C4AC;border-radius:8px;background:#fff;color:var(--ink)}
+  .currency select{min-width:260px}
+  .currency .other{display:none;gap:8px;align-items:center;flex-wrap:wrap}
+  .currency .other.show{display:flex}
+  .currency .other input{width:120px}
+  .rate-note{font-size:12.5px;color:var(--muted);flex-basis:100%}
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:980px){.plans{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.plans{grid-template-columns:1fr}}
+  .plan{border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;background:#fff;position:relative}
+  .plan.feat{border:2px solid var(--orange);box-shadow:0 12px 30px rgba(242,106,27,.15)}
+  .badge{position:absolute;top:-12px;left:20px;background:var(--orange);color:#fff;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  .plan h4{font-size:15px;color:var(--ink);font-weight:600}
+  .plan .dur{font-size:13px;color:var(--muted)}
+  .price{font-size:32px;font-weight:700;color:var(--ink);margin:14px 0 2px;line-height:1.1;word-break:break-word}
+  .price.small{font-size:24px}
+  .ref{font-size:12.5px;color:var(--muted);min-height:20px}
+  .plan ul{list-style:none;margin:16px 0 20px;flex:1}
+  .plan li{font-size:14px;padding-left:24px;position:relative;margin:9px 0;line-height:1.5}
+  .plan li:before{content:"✓";position:absolute;left:0;top:0;color:var(--orange);font-weight:700}
+  .plan .btn{justify-content:center;font-size:14px;padding:11px 16px}
+  .btn-o{background:var(--orange);color:#fff} .btn-o:hover{background:var(--orange-dark)}
+  .btn-line{border-color:var(--orange);color:var(--orange);background:#fff}
+
+  /* roadmap */
+  .steps{counter-reset:s;margin-top:10px}
+  .step{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .step .n{flex:0 0 44px;height:44px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+  .step b{color:var(--ink)} .step .t{font-size:11px;font-weight:600;color:var(--orange);letter-spacing:.08em;text-transform:uppercase;margin-left:8px}
+  .step p{margin:2px 0 0;font-size:15px}
+
+  /* final */
+  .final{background:var(--orange);color:#fff;border-radius:18px;padding:44px 36px;margin:72px 0 40px;position:relative;overflow:hidden}
+  .final:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--orange-soft);right:-80px;top:-80px}
+  .final>*{position:relative;z-index:1}
+  .final h2{color:#fff}
+  .final .msg{background:#fff;color:var(--ink);border-radius:12px;padding:20px 22px;margin:22px 0;font-size:15px}
+  .final .msg b{color:var(--orange)}
+  .final ol{margin:8px 0 0 20px} .final ol li{margin:4px 0}
+  .contact{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px;font-size:14px}
+  @media(max-width:720px){.contact{grid-template-columns:1fr 1fr}}
+  .contact small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+  .contact span{font-weight:600}
+  footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .copy-ok{font-size:13px;margin-left:10px;opacity:0;transition:opacity .2s}
+  .copy-ok.on{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">BLESS <span>KIMBI</span></div>
+    <nav class="nav">
+      <a href="#read-first">Read first</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#guide">Free guide</a>
+      <a href="#about">About</a>
+      <a class="cta" href="#apply">Apply on WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Web development mentorship · with Bless Kimbi</div>
+    <h1>Learn Web<br>Development</h1>
+    <p class="lead">You asked how to start, so here is the full picture: what I teach, what each plan costs, what to expect, and a free beginner's guide you can use whatever you decide.</p>
+    <div class="bar"></div>
+    <div class="hero-actions">
+      <a class="btn btn-white" href="#pricing">See plans &amp; prices</a>
+      <a class="btn btn-outline" href="#guide">Read the free guide</a>
+    </div>
+    <div class="card-id">
+      <strong>Bless Kimbi</strong>
+      <small>Web Designer &amp; Developer &nbsp;|&nbsp; Buea, Cameroon</small>
+      <small>blesskimbi10@gmail.com &nbsp;|&nbsp; blesskimbi.com &nbsp;|&nbsp; @blesskimbi</small>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 01 READ FIRST -->
+  <section id="read-first">
+    <div class="num">01 / Read this first</div>
+    <h2>Thank you for reaching out</h2>
+    <div class="rule"></div>
+    <p class="intro">Many of you have messaged me saying "I want to learn web development." I love that, and I want to help. Before you choose a plan, I want to be completely clear about what my mentorship is and what it is not.</p>
+
+    <div class="honest">
+      <h3>What you are paying for</h3>
+      <div class="pt"><i>1</i><div><b>This is a paid mentorship.</b><p>I teach you a skill, personally, with real sessions and real feedback. I also paid to learn this skill, with money, time and many late nights. The fee covers my time, the live sessions and the attention I give each mentee.</p></div></div>
+      <div class="pt"><i>2</i><div><b>I do not guarantee you will make money.</b><p>I will show you how people find clients and earn from web development, but I can't promise income at the end. What you earn depends on how much you practise, how consistent you are and what you do with the skill.</p></div></div>
+      <div class="pt"><i>3</i><div><b>This is not a job programme.</b><p>You are coming for mentorship. I am not hiring you or placing you in a job when the plan ends. You leave with a skill, projects and guidance, and the next step is yours.</p></div></div>
+      <div class="pt"><i>4</i><div><b>Web development only.</b><p>I teach building websites and web applications, with and without code. I don't teach other areas such as data science, cybersecurity or mobile apps in this mentorship.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 02 PRICING -->
+  <section id="pricing">
+    <div class="num">02 / Plans &amp; pricing</div>
+    <h2>Choose how you want to learn</h2>
+    <div class="rule"></div>
+    <p>Prices are set in US dollars. Pick your currency to see an approximate amount in your local money. In Cameroon and the CFA franc zone, the price is exactly <b>25,000 FCFA</b> for one month and <b>50,000 FCFA</b> for two months.</p>
+
+    <div class="currency">
+      <label for="cur">Show prices in</label>
+      <select id="cur" aria-label="Currency"></select>
+      <div class="other" id="otherBox">
+        <input id="otherCode" maxlength="5" placeholder="Code, e.g. BWP" aria-label="Currency code">
+        <span>1 USD =</span>
+        <input id="otherRate" type="number" min="0" step="any" placeholder="rate" aria-label="Rate per US dollar">
+      </div>
+      <div class="rate-note" id="rateNote"></div>
+    </div>
+
+    <div class="plans">
+      <div class="plan">
+        <h4>Free</h4><div class="dur">Community access</div>
+        <div class="price" data-usd="0">Free</div><div class="ref">No payment</div>
+        <ul>
+          <li>Join my tech community</li>
+          <li>Attend my free live sessions when they hold</li>
+          <li>Message me if you have a question</li>
+          <li>This beginner's guide, to keep and come back to</li>
+        </ul>
+        <a class="btn btn-line wa-link" data-plan="the Free plan (community access)" href="#apply">Join for free</a>
+      </div>
+
+      <div class="plan">
+        <h4>1 Month</h4><div class="dur">Start building websites</div>
+        <div class="price" data-usd="42" data-xaf="25000"></div><div class="ref"></div>
+        <ul>
+          <li>Build websites with no-code tools like WordPress</li>
+          <li>Use AI tools to plan and build websites faster</li>
+          <li>Coding advice and a curated list of videos to watch</li>
+          <li>Live sessions with me</li>
+          <li>Finish with real projects you built yourself</li>
+        </ul>
+        <a class="btn btn-o wa-link" data-plan="the 1 Month plan" href="#apply">Choose 1 Month</a>
+      </div>
+
+      <div class="plan feat">
+        <span class="badge">Best value</span>
+        <h4>2 Months</h4><div class="dur">More time, more support</div>
+        <div class="price" data-usd="84" data-xaf="50000"></div><div class="ref"></div>
+        <ul>
+          <li>Everything in the 1 Month plan</li>
+          <li>3 live sessions with me every week</li>
+          <li>I'm available to answer your questions throughout</li>
+          <li>Feedback on your projects, the way a professional would review them</li>
+          <li>More projects and a portfolio you can show people</li>
+          <li>How to find, price and talk to your first client</li>
+        </ul>
+        <a class="btn btn-o wa-link" data-plan="the 2 Months plan" href="#apply">Choose 2 Months</a>
+      </div>
+
+      <div class="plan">
+        <h4>Custom</h4><div class="dur">Longer period · learn to code</div>
+        <div class="price small">Let's talk</div><div class="ref">Price agreed together</div>
+        <ul>
+          <li>I teach you to code: HTML, CSS, JavaScript and beyond</li>
+          <li>We plan together how you want to learn</li>
+          <li>Longer than 2 months, at a pace that fits your life</li>
+          <li>Web development only</li>
+        </ul>
+        <a class="btn btn-line wa-link" data-plan="a Custom plan" href="#apply">DM me for a quote</a>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:14px">Spots are limited. I keep the number of mentees small so each person gets real attention.</p>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="guide">
+    <div class="num">03 / Start here</div>
+    <h2>Welcome, future developer</h2>
+    <div class="rule"></div>
+    <p>If you messaged me something like "I want to learn web development but I don't know where to start", well done. Many people think about it for years and never send that message. You already took the first step.</p>
+    <p>The guide below is the one I wish someone had handed me when I was starting out. It is simple, honest and practical. There is no promise that you will be rich in thirty days, just a clear picture of what web development is, how to learn it, and how to turn it into real income. It is free, whether or not you join a plan.</p>
+    <div class="callout"><b>How to use this guide</b>Don't try to do everything at once. Pick one step, give it your full attention for a few weeks, then move to the next. Slow and consistent beats fast and scattered every single time.</div>
+  </section>
+
+  <section>
+    <div class="num">04 / The basics</div>
+    <h2>What web development really is</h2>
+    <div class="rule"></div>
+    <p>Web development is the work of building websites and web applications. Every site you visit, from a small restaurant page in Buea to platforms like YouTube, was built by people who learned the same basics you are about to learn.</p>
+    <div class="grid2">
+      <div class="box"><b>Frontend</b><p>Everything the user sees and clicks: layouts, colours, buttons, forms and animations. Built with HTML, CSS and JavaScript.</p></div>
+      <div class="box"><b>Backend</b><p>The engine behind the scenes: databases, user accounts, payments and logic. Built with tools like Node.js, PHP or Python.</p></div>
+      <div class="box"><b>Full stack</b><p>Comfortable with both frontend and backend. This is a goal, not a starting point. Start with frontend first.</p></div>
+      <div class="box"><b>Web design</b><p>Planning how a site looks and feels before it is built. Good developers understand design, and it makes your work far more valuable to clients.</p></div>
+    </div>
+    <p>A simple way to remember it: HTML is the skeleton, CSS is the skin and clothes, and JavaScript is the brain and muscles that make things move.</p>
+  </section>
+
+  <section>
+    <div class="num">05 / Choose your route</div>
+    <h2>Two paths: with code and without code</h2>
+    <div class="rule"></div>
+    <p>You can build professional websites for paying clients without writing code, and you can also learn to code from scratch. Both paths are valid. They lead to slightly different places.</p>
+    <div class="grid2">
+      <div class="box"><b>The no-code path</b><p>WordPress with Elementor, Webflow, Framer and Wix let you build beautiful sites visually. You can start earning faster, and many small businesses only need this. <i>Covered in the 1 and 2 Month plans.</i></p></div>
+      <div class="box"><b>The code path</b><p>HTML, CSS, JavaScript and later frameworks like React. It takes longer, but you get full control, deeper understanding and more career options. <i>Covered in the Custom plan.</i></p></div>
+    </div>
+    <div class="callout"><b>My honest advice</b>Learn both. No-code tools help you earn sooner and build confidence with real clients. Code makes you unstoppable because you can build anything and fix anything.</div>
+  </section>
+
+  <section>
+    <div class="num">06 / Step by step</div>
+    <h2>Your learning roadmap</h2>
+    <div class="rule"></div>
+    <p>Follow these steps in order. The timelines assume about one to two hours of practice every day. If you have less time, that's fine. Just keep going.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>HTML</b><span class="t">1–2 weeks</span><p>Structure a page: headings, paragraphs, images, links, lists and forms. This is the easiest part, so don't stay here too long.</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>CSS</b><span class="t">3–4 weeks</span><p>Colours, fonts, spacing, Flexbox, Grid and responsive design so your sites look good on phones. Most people in Africa browse on phones, so this matters a lot.</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>JavaScript</b><span class="t">6–8 weeks</span><p>Make pages interactive: variables, functions, arrays, the DOM, events and fetching data from an API. This is where it gets challenging, and exciting.</p></div></div>
+      <div class="step"><div class="n">4</div><div><b>Git and GitHub</b><span class="t">1 week</span><p>Save your work, track changes and show your projects to the world. Your GitHub profile becomes part of your CV.</p></div></div>
+      <div class="step"><div class="n">5</div><div><b>Put your work online</b><span class="t">A few days</span><p>Publish projects for free with Netlify, Vercel or GitHub Pages. A live link you can send to people is worth more than any certificate.</p></div></div>
+      <div class="step"><div class="n">6</div><div><b>Level up</b><span class="t">Ongoing</span><p>Pick a framework like React or Next.js, or go deeper into WordPress and Webflow for client work. Only after you are comfortable with JavaScript.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="num">07 / Your toolkit</div>
+    <h2>Tools and free resources</h2>
+    <div class="rule"></div>
+    <div class="grid2">
+      <div>
+        <h3 style="margin-top:0">What to install</h3>
+        <ul class="dots">
+          <li>VS Code for writing code. Free and used by professionals everywhere.</li>
+          <li>Google Chrome and its DevTools, to inspect and debug any website.</li>
+          <li>A GitHub account to store and share your projects.</li>
+          <li>Figma or Canva for planning simple designs before you build.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Where to learn for free</h3>
+        <ul class="dots">
+          <li>freeCodeCamp for structured lessons and certifications.</li>
+          <li>The Odin Project for a full, project-based curriculum.</li>
+          <li>MDN Web Docs for trusted explanations of HTML, CSS and JavaScript.</li>
+          <li>W3Schools for quick examples when you forget something.</li>
+          <li>YouTube: Traversy Media, Kevin Powell and Net Ninja.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><b>About your laptop</b>You don't need the most expensive laptop. 8GB of RAM is comfortable, and 4GB can work for the basics. A phone is fine for reading and watching lessons, but you will need a computer to really build.</div>
+  </section>
+
+  <section>
+    <div class="num">08 / Learn by doing</div>
+    <h2>Build real projects</h2>
+    <div class="rule"></div>
+    <p>Watching tutorials feels productive, but you only truly learn when you build something on your own and get stuck. Aim for these:</p>
+    <div class="grid2">
+      <div class="box"><b>1. Personal portfolio</b><p>A simple site about you, your skills and your projects. Update it as you grow.</p></div>
+      <div class="box"><b>2. Local business page</b><p>Pick a restaurant, salon or shop near you and design the website they deserve.</p></div>
+      <div class="box"><b>3. To-do app</b><p>Add, complete and delete tasks. Perfect JavaScript practice.</p></div>
+      <div class="box"><b>4. Weather app</b><p>Use a free weather API to show live data. Your first taste of real data.</p></div>
+      <div class="box"><b>5. Rebuild a site you love</b><p>Recreate the look of a site you admire. You learn a lot from copying good design.</p></div>
+      <div class="box"><b>6. Your own idea</b><p>Solve a small problem in your life or community. These make the best portfolio pieces.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="num">09 / The new reality</div>
+    <h2>AI and coding: friend or threat?</h2>
+    <div class="rule"></div>
+    <p>Almost every beginner asks me: "Bless, is AI going to replace developers? Is it still worth learning?" Yes, it is absolutely worth learning. But the way we work has changed. ChatGPT, Claude and GitHub Copilot can write code in seconds. What they can't do is understand your client, decide what to build, notice when something is wrong, or take responsibility for the result. That is your job.</p>
+    <h3>My rules for learning with AI</h3>
+    <ul class="dots">
+      <li><b>Use it as a tutor, not a crutch.</b> Ask it to explain concepts simply, then try the exercise yourself.</li>
+      <li><b>Never paste code you don't understand.</b> If you can't explain it, ask the AI to walk you through it line by line.</li>
+      <li><b>Struggle first.</b> Give yourself twenty minutes on a problem before asking for help. That struggle is where learning happens.</li>
+      <li><b>Use it to debug and review.</b> Paste your error and ask why it happened, not just how to fix it.</li>
+      <li><b>Keep building your own judgement.</b> AI is sometimes confidently wrong. Knowing the basics is how you catch it.</li>
+    </ul>
+    <div class="callout"><b>Think of it this way</b>AI is like a calculator for developers. A calculator didn't replace people who understand maths. It made them faster. Learn the maths first.</div>
+  </section>
+
+  <section>
+    <div class="num">10 / Your mindset</div>
+    <h2>Imposter syndrome is normal</h2>
+    <div class="rule"></div>
+    <p>At some point you will look at other developers online and think, "Everyone is better than me. Maybe I should quit." That feeling is called imposter syndrome, and almost every developer I know has felt it, including me. Experienced developers search basic things on Google every day. Being a developer is not about knowing all the answers. It is about knowing how to find them.</p>
+    <ul class="dots">
+      <li>Compare yourself to who you were last month, not to someone with ten years of experience.</li>
+      <li>Keep a wins list. Write down every small thing you figure out, and read it on hard days.</li>
+      <li>Share your progress online. You'll be surprised how many people are cheering for you.</li>
+      <li>You don't need to know everything. You need to know more than your client and care enough to solve their problem.</li>
+      <li>Don't learn alone. A mentor or community makes the doubt much quieter.</li>
+    </ul>
+    <blockquote>"Feeling like a beginner doesn't mean you are failing. It means you are growing."</blockquote>
+  </section>
+
+  <section>
+    <div class="num">11 / Turn skills into income</div>
+    <h2>Getting your first client</h2>
+    <div class="rule"></div>
+    <p>I give talks on this in the tech community I help run, because it is the moment everything becomes real. You don't need to be an expert to get your first client. You need to be useful.</p>
+    <ul class="dots">
+      <li><b>Start close to home.</b> Friends, family, your church, your school, the shop down the street. Many have no website at all.</li>
+      <li><b>Show before you ask.</b> Build a quick demo of what their site could look like. People say yes to what they can see.</li>
+      <li><b>Be visible.</b> Post your projects on WhatsApp status, TikTok, Instagram and LinkedIn. People hire who they remember.</li>
+      <li><b>Charge fairly, then raise your prices.</b> Your first projects are about experience and testimonials.</li>
+      <li><b>Deliver well and ask for referrals.</b> One happy client can bring you three more.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="num">12 / Save yourself time</div>
+    <h2>Mistakes to avoid</h2>
+    <div class="rule"></div>
+    <div class="grid2">
+      <div class="box"><b>Tutorial hell</b><p>Watching course after course without building anything yourself.</p></div>
+      <div class="box"><b>Learning everything at once</b><p>Jumping between Python, React and design in one week. Focus wins.</p></div>
+      <div class="box"><b>Skipping the basics</b><p>Rushing to frameworks before you understand HTML, CSS and JavaScript.</p></div>
+      <div class="box"><b>Copying without understanding</b><p>Especially with AI. If you can't explain it, you don't own it.</p></div>
+      <div class="box"><b>Learning alone</b><p>No feedback, no accountability, and it is easier to give up.</p></div>
+      <div class="box"><b>Quitting too early</b><p>The first three months are the hardest. It gets easier, I promise.</p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="num">13 / Who is Bless Kimbi</div>
+    <h2>My story</h2>
+    <div class="rule"></div>
+    <p>I am Bless Kimbi, a web designer and developer based in Buea, Cameroon. Like you, I started with curiosity and a lot of questions. There were days I stared at code that refused to work and asked myself if this was really for me. I kept going, one small project at a time.</p>
+    <p>Today I run blesskimbi.com, where I design and build websites for businesses across Cameroon, Africa and beyond, including clients in the United States. I hold a bachelor's degree in technology, I share tech content as @blesskimbi on TikTok, Instagram and YouTube, and I help run a tech community of more than 250 members.</p>
+    <p>I'm telling you this so you know it is possible from right where you are. You don't need to live in Silicon Valley. You need a laptop, an internet connection, a clear plan, and someone in your corner who has walked the road before you. That is why I started mentoring.</p>
+
+    <h3>Why learn with me</h3>
+    <ul class="dots">
+      <li><b>You skip years of confusion.</b> I show you what matters and what to ignore.</li>
+      <li><b>You never stay stuck for long.</b> When you hit a wall, you have someone to ask.</li>
+      <li><b>You stay accountable.</b> Regular sessions keep you moving when motivation drops.</li>
+      <li><b>You learn from someone local who does this for real.</b> I understand the Cameroonian and African market, and I also work with international clients.</li>
+      <li><b>You learn a skill that can pay.</b> I teach the client side too, though how far you take it is up to you.</li>
+    </ul>
+  </section>
+
+  <!-- APPLY -->
+  <div class="final" id="apply">
+    <div class="num" style="color:#fff;opacity:.9">14 / How to apply</div>
+    <h2>Ready to start? Message me on WhatsApp</h2>
+    <p style="margin-top:12px;max-width:620px">If you are interested, send me <b>one clear, complete message</b> on WhatsApp. Messages like "hi" or "I want to learn" without details take much longer to answer.</p>
+    <div class="msg">
+      <b>Please include:</b>
+      <ol>
+        <li>Your full name</li>
+        <li>The plan you want: Free, 1 Month, 2 Months or Custom</li>
+        <li>Your current level (complete beginner is perfectly fine)</li>
+        <li>What you want to achieve with web development</li>
+        <li>How many hours a week you can commit</li>
+      </ol>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-wa" id="waMain" href="#apply">Message me on WhatsApp</a>
+      <button class="btn btn-outline" id="copyMsg" type="button">Copy a message template</button><span class="copy-ok" id="copyOk">Copied</span>
+    </div>
+    <div class="contact">
+      <div><small>WhatsApp</small><span id="waText"></span></div>
+      <div><small>Email</small><span>blesskimbi10@gmail.com</span></div>
+      <div><small>Website</small><span>blesskimbi.com</span></div>
+      <div><small>Socials</small><span>@blesskimbi</span></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Keep building. Keep learning. Your first website is closer than you think.</span>
+    <span>© Bless Kimbi · blesskimbi.com</span>
+  </div>
+</footer>
+
+<script>
+  /* ---- Settings ---- */
+  // WhatsApp number in international format, digits only (e.g. 2376XXXXXXXX).
+  const WHATSAPP = "WHATSAPP_NUMBER";
+  const RATES_DATE = "19 Nov 2026";
+
+  // Units per 1 USD. Mid-market, approximate. XAF/XOF derived from the fixed euro peg (655.957).
+  const EUR = 0.909039;
+  const RATES = {
+    USD:["US Dollar","$",1], XAF:["Central African CFA franc (Cameroon, Gabon, Chad, Congo…)","FCFA",EUR*655.957],
+    XOF:["West African CFA franc (Senegal, Côte d'Ivoire…)","CFA",EUR*655.957], NGN:["Nigerian Naira","₦",1345],
+    GHS:["Ghanaian Cedi","GH₵",11.5], KES:["Kenyan Shilling","KSh",128.6], ZAR:["South African Rand","R",17.28],
+    UGX:["Ugandan Shilling","USh",3650], TZS:["Tanzanian Shilling","TSh",2450], RWF:["Rwandan Franc","FRw",1450],
+    EGP:["Egyptian Pound","E£",48.5], MAD:["Moroccan Dirham","MAD",9.9], ETB:["Ethiopian Birr","Br",155],
+    ZMW:["Zambian Kwacha","ZK",24], BWP:["Botswana Pula","P",14.13], MUR:["Mauritian Rupee","Rs",46.84],
+    LYD:["Libyan Dinar","LD",6.47], EUR:["Euro","€",EUR], GBP:["British Pound","£",0.759863],
+    CAD:["Canadian Dollar","CA$",1.429271], AUD:["Australian Dollar","A$",1.489406], NZD:["New Zealand Dollar","NZ$",1.809586],
+    CHF:["Swiss Franc","CHF",0.842111], SEK:["Swedish Krona","kr",10.139388], NOK:["Norwegian Krone","kr",9.683988],
+    DKK:["Danish Krone","kr",6.794631], PLN:["Polish Zloty","zł",4.016244], CZK:["Czech Koruna","Kč",22.204282],
+    HUF:["Hungarian Forint","Ft",336.090783], RON:["Romanian Leu","lei",4.861783], ISK:["Icelandic Krona","kr",124.724637],
+    TRY:["Turkish Lira","₺",50.462612], RUB:["Russian Ruble","₽",81.832846], ILS:["Israeli Shekel","₪",3.290066],
+    AED:["UAE Dirham","AED",3.6725], SAR:["Saudi Riyal","SAR",3.75], QAR:["Qatari Riyal","QAR",3.64],
+    KWD:["Kuwaiti Dinar","KD",0.311518], BHD:["Bahraini Dinar","BD",0.376], OMR:["Omani Rial","OMR",0.384791],
+    INR:["Indian Rupee","₹",93.291317], PKR:["Pakistani Rupee","Rs",276.556183], LKR:["Sri Lankan Rupee","Rs",332.9669],
+    NPR:["Nepalese Rupee","Rs",149.336076], CNY:["Chinese Yuan","¥",6.668015], JPY:["Japanese Yen","¥",159.927106],
+    KRW:["South Korean Won","₩",1327.774701], HKD:["Hong Kong Dollar","HK$",7.845422], TWD:["Taiwan Dollar","NT$",32.921992],
+    SGD:["Singapore Dollar","S$",1.289544], MYR:["Malaysian Ringgit","RM",4.113044], THB:["Thai Baht","฿",33.889674],
+    IDR:["Indonesian Rupiah","Rp",18261.094611], PHP:["Philippine Peso","₱",63.685475], KZT:["Kazakhstani Tenge","₸",449.861397],
+    BRL:["Brazilian Real","R$",5.887025], MXN:["Mexican Peso","MX$",18.887315], ARS:["Argentine Peso","AR$",1559.723794],
+    CLP:["Chilean Peso","CLP$",1006.239115], COP:["Colombian Peso","COL$",3365.377359], TTD:["Trinidad &amp; Tobago Dollar","TT$",6.783797]
+  };
+  const ORDER_TOP = ["USD","XAF","XOF","NGN","GHS","KES","ZAR","EUR","GBP","CAD"];
+
+  const sel = document.getElementById("cur");
+  const add = (code) => { const o=document.createElement("option"); o.value=code; o.innerHTML=code+" — "+RATES[code][0]; sel.appendChild(o); };
+  ORDER_TOP.forEach(add);
+  const sep=document.createElement("option"); sep.disabled=true; sep.textContent="──────────"; sel.appendChild(sep);
+  Object.keys(RATES).filter(c=>!ORDER_TOP.includes(c)).sort((a,b)=>RATES[a][0].localeCompare(RATES[b][0])).forEach(add);
+  const oth=document.createElement("option"); oth.value="OTHER"; oth.textContent="Other currency — enter the rate yourself"; sel.appendChild(oth);
+
+  function fmt(n, code){
+    const big = n >= 1000 ? 0 : (n >= 100 ? 0 : 2);
+    return n.toLocaleString("en-US",{minimumFractionDigits:big===0?0:2, maximumFractionDigits:big});
+  }
+  function show(code){
+    let sym, rate, label;
+    const otherBox=document.getElementById("otherBox");
+    if(code==="OTHER"){
+      otherBox.classList.add("show");
+      sym=(document.getElementById("otherCode").value||"").toUpperCase().trim();
+      rate=parseFloat(document.getElementById("otherRate").value);
+      label=sym||"your currency";
+    } else {
+      otherBox.classList.remove("show");
+      [label,sym,rate]=RATES[code];
+    }
+    document.querySelectorAll(".price[data-usd]").forEach(el=>{
+      const usd=+el.dataset.usd, ref=el.nextElementSibling;
+      if(usd===0){ el.textContent="Free"; return; }
+      const xaf=+el.dataset.xaf;
+      let txt;
+      if(code==="XAF"||code==="XOF") txt=sym+" "+xaf.toLocaleString("en-US");
+      else if(code==="USD") txt="$"+usd;
+      else if(code==="OTHER") txt = rate>0 ? (sym?sym+" ":"")+fmt(usd*rate) : "$"+usd;
+      else txt=(code==="EUR"||code==="GBP"?sym:sym+" ")+fmt(usd*rate);
+      if(code!=="USD"&&code!=="XAF"&&code!=="XOF"&&!(code==="OTHER"&&!(rate>0))) txt="≈ "+txt;
+      el.textContent=txt;
+      ref.textContent="$"+usd+" USD  ·  "+xaf.toLocaleString("en-US")+" FCFA";
+    });
+    const note=document.getElementById("rateNote");
+    if(code==="XAF"||code==="XOF") note.textContent="Fixed local price for the CFA franc zone.";
+    else if(code==="USD") note.textContent="Base price in US dollars.";
+    else if(code==="OTHER") note.textContent="Enter how many units of your currency equal 1 US dollar (check Google or your bank) to see your price.";
+    else note.textContent="Approximate, using mid-market rates from "+RATES_DATE+". Your bank or transfer service may use a slightly different rate.";
+    try{ localStorage.setItem("bk-cur",code); }catch(e){}
+  }
+  sel.addEventListener("change",()=>show(sel.value));
+  ["otherCode","otherRate"].forEach(id=>document.getElementById(id).addEventListener("input",()=>show("OTHER")));
+  let start="USD";
+  try{ const s=localStorage.getItem("bk-cur"); if(s&&(RATES[s]||s==="OTHER")) start=s; }catch(e){}
+  if(start==="OTHER") start="USD";
+  sel.value=start; show(start);
+
+  /* ---- WhatsApp links ---- */
+  const hasNum=/^\d{8,15}$/.test(WHATSAPP);
+  const template = (plan) => `Hello Bless, I'm interested in ${plan||"your web development mentorship"}.\n\nName: \nPlan: ${plan?plan.replace(/^the |^a /,""):""}\nCurrent level: \nWhat I want to achieve: \nHours per week I can commit: `;
+  const waUrl = (plan) => "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(template(plan));
+  document.getElementById("waText").textContent = hasNum ? "+"+WHATSAPP : "Number coming soon";
+  if(hasNum){
+    document.getElementById("waMain").href=waUrl("");
+    document.querySelectorAll(".wa-link").forEach(a=>a.href=waUrl(a.dataset.plan));
+  }
+  document.getElementById("copyMsg").addEventListener("click",async()=>{
+    try{ await navigator.clipboard.writeText(template("")); const ok=document.getElementById("copyOk"); ok.classList.add("on"); setTimeout(()=>ok.classList.remove("on"),1800);}catch(e){}
+  });
+</script>
+</body>
+</html>

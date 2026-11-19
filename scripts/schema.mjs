@@ -21,6 +21,7 @@ import {
   uiUxFaqs,
 } from "../src/data/seo-faqs.mjs";
 import { cities, cityPath } from "../src/data/cities.mjs";
+import { plans as mentorshipPlans } from "../src/data/mentorship.mjs";
 
 const BASE = "https://blesskimbi.com";
 
@@ -210,36 +211,87 @@ export const STATIC_SCHEMAS = {
 
   "/community/": [
     faqPage(communityFaqs),
-    // The free beginner's guide. Declared as its own work so the PDF is
-    // discoverable as a free resource rather than just an anonymous link, and
-    // so "free web development guide" queries have something to match on.
+    // The free beginner's guide. It is the page's own content now rather than
+    // a PDF behind a download button, so it is declared as an Article with the
+    // PDF as an alternate copy — that keeps "free web development guide"
+    // queries matching on something that is actually readable in the result.
     {
       "@context": "https://schema.org",
-      "@type": "DigitalDocument",
+      "@type": "Article",
+      "@id": `${BASE}/community/#guide`,
       name: "The Beginner's Guide to Web Development",
       headline: "The Beginner's Guide to Web Development",
       description:
-        "A free 10-page PDF guide for complete beginners: what web development is, the no-code and code paths, a step-by-step learning roadmap, free tools and resources, beginner projects, learning alongside AI, handling imposter syndrome, and how to get your first paying client.",
+        "A free guide for complete beginners: what web development is, the no-code and code paths, a step-by-step learning roadmap, free tools and resources, beginner projects, learning alongside AI, handling imposter syndrome, and how to get your first paying client.",
       author: provider,
       publisher: provider,
-      url: `${BASE}/community/`,
+      mainEntityOfPage: `${BASE}/community/`,
+      url: `${BASE}/community/#guide`,
       inLanguage: "en",
       isAccessibleForFree: true,
       genre: "Web Development",
       about: ["Web Development", "HTML", "CSS", "JavaScript", "Freelancing"],
       audience: { "@type": "Audience", audienceType: "Beginner web developers" },
-      fileFormat: "application/pdf",
-      encoding: {
+      associatedMedia: {
         "@type": "MediaObject",
+        name: "The Beginner's Guide to Web Development (PDF)",
         contentUrl: `${BASE}/beginners-guide-to-web-development-bless-kimbi.pdf`,
         encodingFormat: "application/pdf",
       },
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "XAF",
-        availability: "https://schema.org/InStock",
-      },
+    },
+    // The mentorship itself. Built from src/data/mentorship.mjs so the offers
+    // here are the same figures the price switcher renders, and the CFA price
+    // is declared alongside the dollar one because that is what people in the
+    // franc zone actually pay.
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "@id": `${BASE}/community/#mentorship`,
+      name: "Web Development Mentorship with Bless Kimbi",
+      description:
+        "One-on-one web development mentorship: building websites with no-code tools like WordPress, using AI to work faster, live sessions, real projects, and how to find and price your first client. A longer custom plan covers coding with HTML, CSS and JavaScript.",
+      provider,
+      url: `${BASE}/community/`,
+      inLanguage: "en",
+      educationalLevel: "Beginner",
+      teaches: [
+        "Web development",
+        "WordPress",
+        "No-code website building",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Working with AI tools",
+        "Freelancing and finding clients",
+      ],
+      audience: { "@type": "Audience", audienceType: "Beginner web developers" },
+      hasCourseInstance: mentorshipPlans
+        .filter((plan) => plan.usd)
+        .map((plan) => ({
+          "@type": "CourseInstance",
+          name: `${plan.name} mentorship plan`,
+          description: plan.duration,
+          courseMode: "online",
+          courseWorkload: plan.id === "one-month" ? "P1M" : "P2M",
+          location: { "@type": "VirtualLocation", url: `${BASE}/community/` },
+          instructor: provider,
+          offers: [
+            {
+              "@type": "Offer",
+              price: String(plan.usd),
+              priceCurrency: "USD",
+              availability: "https://schema.org/LimitedAvailability",
+              url: `${BASE}/community/#pricing`,
+            },
+            {
+              "@type": "Offer",
+              price: String(plan.xaf),
+              priceCurrency: "XAF",
+              availability: "https://schema.org/LimitedAvailability",
+              url: `${BASE}/community/#pricing`,
+            },
+          ],
+        })),
     },
   ],
 

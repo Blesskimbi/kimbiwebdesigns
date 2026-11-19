@@ -15,7 +15,7 @@ const companyLinks = [
 ];
 
 const communityLinks = [
-  { label: "Community", href: "/community/" },
+  { label: "Learn Web Dev", href: "/community/" },
   { label: "Pricing", href: "/#pricing" },
   { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/contact/" },

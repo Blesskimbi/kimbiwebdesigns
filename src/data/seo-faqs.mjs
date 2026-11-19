@@ -13,15 +13,31 @@
 export const communityFaqs = [
   {
     q: "Is the beginner's guide really free?",
-    a: "Yes. Click the download button on this page and the PDF saves straight to your phone or laptop. No email address, no sign-up form, no payment. Share it with anyone who needs it.",
+    a: "Yes. The whole guide is on this page, free to read, with no email address, no sign-up form and nothing to download. There is also a PDF version linked in the guide if you want to keep it offline or share it.",
   },
   {
     q: "What does the guide cover?",
-    a: "Twelve chapters across 10 pages: what web development actually is, the no-code and code paths, a step-by-step learning roadmap with timelines, the free tools and resources to use, six beginner projects to build, how to learn alongside AI, handling imposter syndrome, getting your first paying client, and the mistakes that cost beginners the most time.",
+    a: "What web development actually is, the no-code and code paths, a step-by-step learning roadmap with timelines, the free tools and resources to use, six beginner projects to build, how to learn alongside AI, handling imposter syndrome, getting your first paying client, and the mistakes that cost beginners the most time.",
   },
   {
     q: "Do I need any coding experience to read it?",
-    a: "None. The guide is written for someone who has never written a line of code and does not know where to start. If you are already learning, the chapters on projects, AI and getting your first client will still be useful.",
+    a: "None. The guide is written for someone who has never written a line of code and does not know where to start. If you are already learning, the sections on projects, AI and getting your first client will still be useful.",
+  },
+  {
+    q: "How much does the mentorship cost?",
+    a: "25,000 FCFA (about $42) for one month and 50,000 FCFA (about $84) for two months. A longer custom plan, where I teach you to code, is priced together with you. The price switcher on this page converts into your own currency. The guide and the WhatsApp community stay free either way.",
+  },
+  {
+    q: "What is the difference between the 1 Month and 2 Months plans?",
+    a: "One month covers building websites with no-code tools like WordPress, using AI to work faster, live sessions, and real projects you build yourself. Two months adds three live sessions a week, questions answered throughout, professional-level feedback on your projects, a portfolio, and how to find, price and talk to your first client.",
+  },
+  {
+    q: "Do you guarantee I will make money or get a job?",
+    a: "No, and I say so up front. This is a paid mentorship in a skill, not a job programme. I show you how people find clients and earn from web development, but what you earn depends on how much you practise and what you do with the skill. I am also not hiring or placing anyone when a plan ends.",
+  },
+  {
+    q: "How do I apply for mentorship?",
+    a: "Send me one message on WhatsApp with your full name, the plan you want (Free, 1 Month, 2 Months or Custom), your current level, what you want to achieve, and how many hours a week you can commit. The buttons on this page open that message pre-filled for you. Spots are limited, so I reply in order.",
   },
   {
     q: "Is the WhatsApp community free too?",
