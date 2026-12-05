@@ -9,7 +9,7 @@
  */
 
 /** WhatsApp number in international format, digits only. */
-export const MENTORSHIP_WHATSAPP = "237675126845";
+export const MENTORSHIP_WHATSAPP = "237670270529";
 
 /** When the rates below were last checked. Shown next to converted prices. */
 export const RATES_DATE = "19 Nov 2026";

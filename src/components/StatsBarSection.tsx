@@ -75,7 +75,7 @@ const StatsBarSection = () => {
 
         <div className="flex flex-wrap gap-4 justify-center mb-14">
           <Link to="/about/" className="btn-green">Get to Know Me Better</Link>
-          <a href="tel:+237675126845" className="btn-outline-white">Call: +237 675 126 845</a>
+          <a href="tel:+237670270529" className="btn-outline-white">Call: +237 670 270 529</a>
         </div>
 
         <div className="h-px bg-white/15 max-w-md mx-auto mb-14" />

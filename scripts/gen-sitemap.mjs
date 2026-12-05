@@ -36,6 +36,10 @@ const STATIC_ROUTES = [
   { url: "/about/",                                  changefreq: "monthly", priority: 0.8 },
   { url: "/community/",                              changefreq: "monthly", priority: 0.6 },
 
+  // The link in bio page. Every social bio points here, so it collects the
+  // inbound social traffic and should be crawlable like any other page.
+  { url: "/connect/",                                changefreq: "monthly", priority: 0.7 },
+
   // The free beginner's guide. Not a route — the PDF itself, which Google will
   // index and serve directly for "free web development guide" style queries.
   { url: "/beginners-guide-to-web-development-bless-kimbi.pdf", changefreq: "yearly", priority: 0.6 },

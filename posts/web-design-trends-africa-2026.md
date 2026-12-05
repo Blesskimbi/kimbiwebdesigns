@@ -191,4 +191,4 @@ The Kenyan digital market in 2026 rewards businesses that invest in quality web 
 - **Instagram:** [instagram.com/blesskimbi](https://instagram.com/blesskimbi)
 - **TikTok:** [tiktok.com/@blesskimbi](https://tiktok.com/@blesskimbi)
 - **LinkedIn:** [linkedin.com/in/bless-kimbi-09413936a](https://www.linkedin.com/in/bless-kimbi-09413936a/)
-- **WhatsApp:** [Chat with us directly](https://wa.me/+237675126845)
+- **WhatsApp:** [Chat with us directly](https://wa.me/+237670270529)

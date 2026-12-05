@@ -19,7 +19,7 @@ import { cities, cityBySlug, cityPath } from "@/data/cities.mjs";
  */
 
 const whatsappFor = (city: string) =>
-  `https://wa.me/237675126845?text=${encodeURIComponent(
+  `https://wa.me/237670270529?text=${encodeURIComponent(
     `Hi Bless, I am looking for a web designer in ${city}. Can we discuss my project?`,
   )}`;
 

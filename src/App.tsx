@@ -26,6 +26,7 @@ const ContactPage       = lazy(() => import("./pages/ContactPage.tsx"));
 const AboutPage         = lazy(() => import("./pages/AboutPage.tsx"));
 const DashboardLayout          = lazy(() => import("./components/dashboard/DashboardLayout.tsx"));
 const CommunityPage            = lazy(() => import("./pages/CommunityPage.tsx"));
+const ConnectPage              = lazy(() => import("./pages/ConnectPage.tsx"));
 const SeoCompanyPage             = lazy(() => import("./pages/SeoCompanyPage.tsx"));
 const EcommerceWebsiteDesignPage = lazy(() => import("./pages/EcommerceWebsiteDesignPage.tsx"));
 const SocialMediaPage            = lazy(() => import("./pages/SocialMediaPage.tsx"));
@@ -60,6 +61,9 @@ const App = () => (
             <Route path="/contact"        element={<ContactPage />} />
             <Route path="/about"          element={<AboutPage />} />
             <Route path="/community"      element={<CommunityPage />} />
+            {/* Link in bio. Standalone — no navbar, and SiteFooterGate skips
+                it — because it is what the social bios point at. */}
+            <Route path="/connect"        element={<ConnectPage />} />
             <Route path="/seo-company-in-cameroon" element={<SeoCompanyPage />} />
             <Route path="/ecommerce-website-design-in-cameroon" element={<EcommerceWebsiteDesignPage />} />
             <Route path="/social-media-management" element={<SocialMediaPage />} />

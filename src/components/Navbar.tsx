@@ -146,9 +146,9 @@ const Navbar = () => {
           </div>
 
           <a
-            href="tel:+237675126845"
-            aria-label="Call +237 675 126 845"
-            title="+237 675 126 845"
+            href="tel:+237670270529"
+            aria-label="Call +237 670 270 529"
+            title="+237 670 270 529"
             className="hidden xl:inline-flex w-9 h-9 rounded-full bg-gold/10 hover:bg-gold/20 items-center justify-center text-gold transition-colors shrink-0"
           >
             <Phone size={15} />

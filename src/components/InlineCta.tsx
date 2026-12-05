@@ -14,7 +14,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
  */
 
 const WHATSAPP =
-  "https://wa.me/237675126845?text=" +
+  "https://wa.me/237670270529?text=" +
   encodeURIComponent("Hi Bless, I read one of your posts and would like to talk about a website.");
 
 interface Props {

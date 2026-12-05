@@ -189,6 +189,10 @@ function getStaticRoutes() {
       title,
       description: description ?? "",
       image,
+      // Only /connect/ sets this today (profile). Left undefined, the route
+      // keeps the template's og:type, which is "website" — right for
+      // everything else on the site.
+      ogType: src.match(/property="og:type"\s+content="([^"]+)"/)?.[1],
       schemas: STATIC_SCHEMAS[path] ?? [],
       source: file,
     });
@@ -358,7 +362,7 @@ async function getProjectRoutes() {
 
 /* ── Head rewriting ─────────────────────────────────────────────────────── */
 
-function buildHtml(template, { path, title, description, image, crumb, schemas }) {
+function buildHtml(template, { path, title, description, image, crumb, schemas, ogType }) {
   const url = `${BASE}${path}`;
   const size = imageSize(image);
 
@@ -370,6 +374,7 @@ function buildHtml(template, { path, title, description, image, crumb, schemas }
     [/(<meta\s+property="og:title"\s+content=")[^"]*(")/i, `$1${title}$2`],
     [/(<meta\s+property="og:description"\s+content=")[^"]*(")/i, `$1${description}$2`],
     [/(<meta\s+property="og:image"\s+content=")[^"]*(")/i, `$1${image}$2`],
+    ...(ogType ? [[/(<meta\s+property="og:type"\s+content=")[^"]*(")/i, `$1${ogType}$2`]] : []),
     // When the size is known, state it. When it is not, delete the tags rather
     // than leaving the template's 1200x630 behind: those numbers describe the
     // site's own card, and inheriting them for a Supabase-hosted cover of some

@@ -5,7 +5,7 @@ import {
   Instagram, Github, Linkedin,
 } from "lucide-react";
 
-const WHATSAPP = "https://wa.me/237675126845?text=Hi%20Bless%2C%20I%20want%20to%20discuss%20my%20website%20project.";
+const WHATSAPP = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20want%20to%20discuss%20my%20website%20project.";
 
 const companyLinks = [
   { label: "Home", href: "/" },
@@ -44,7 +44,7 @@ const legalLinks = [
 
 const socialLinks = [
   { label: "Instagram", href: "https://ig.me/m/blesskimbi", icon: Instagram },
-  { label: "WhatsApp", href: "https://wa.me/+237675126845", icon: MessageCircle },
+  { label: "WhatsApp", href: "https://wa.me/+237670270529", icon: MessageCircle },
   { label: "GitHub", href: "https://github.com/Blesskimbi", icon: Github },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/bless-kimbi-09413936a/", icon: Linkedin },
 ];
@@ -199,14 +199,14 @@ export const SiteFooter = () => (
 
           {/* Info box — echoing the reference's phone / email callouts */}
           <div className="grid sm:grid-cols-2 gap-4 border-t border-white/10 pt-8">
-            <a href="tel:+237675126845" className="flex items-center gap-3 group">
+            <a href="tel:+237670270529" className="flex items-center gap-3 group">
               <span className="w-11 h-11 rounded-full bg-white/10 group-hover:bg-gold flex items-center justify-center shrink-0 transition-colors">
                 <Phone size={18} className="text-gold group-hover:text-navy transition-colors" />
               </span>
               <span>
                 <span className="block text-white/55 text-xs font-body">Talk to an Expert</span>
                 <span className="block text-white text-sm font-body font-semibold group-hover:text-gold transition-colors">
-                  +237 675 126 845
+                  +237 670 270 529
                 </span>
               </span>
             </a>
@@ -269,6 +269,9 @@ export const SiteFooter = () => (
 const SiteFooterGate = () => {
   const { pathname } = useLocation();
   if (pathname.startsWith("/dashboard")) return null;
+  // /connect is a link in bio card, not a page of the site: it carries its own
+  // one-line footer and the full sitemap footer would dwarf it.
+  if (pathname.startsWith("/connect")) return null;
   return <SiteFooter />;
 };
 

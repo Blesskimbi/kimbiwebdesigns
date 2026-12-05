@@ -7,11 +7,11 @@ import ScrollToTop from "@/components/ScrollToTop";
 import LenisSmoothScroll from "@/components/LenisSmoothScroll";
 import { socialMediaFaqs as faqs } from "@/data/seo-faqs.mjs";
 
-const WHATSAPP = "https://wa.me/237675126845?text=Hi%20Bless%2C%20I%20am%20interested%20in%20your%20Social%20Media%20Management%20service.%20Can%20we%20discuss%3F";
+const WHATSAPP = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20am%20interested%20in%20your%20Social%20Media%20Management%20service.%20Can%20we%20discuss%3F";
 
-const WHATSAPP_STARTER = "https://wa.me/237675126845?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Social%20Media%20Starter%20plan%20(%24150%2Fmo).%20Can%20we%20discuss%3F";
-const WHATSAPP_GROWTH  = "https://wa.me/237675126845?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Social%20Media%20Growth%20plan%20(%24280%2Fmo).%20Can%20we%20discuss%3F";
-const WHATSAPP_PRO     = "https://wa.me/237675126845?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Social%20Media%20Pro%20plan%20(%24450%2Fmo).%20Can%20we%20discuss%3F";
+const WHATSAPP_STARTER = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Social%20Media%20Starter%20plan%20(%24150%2Fmo).%20Can%20we%20discuss%3F";
+const WHATSAPP_GROWTH  = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Social%20Media%20Growth%20plan%20(%24280%2Fmo).%20Can%20we%20discuss%3F";
+const WHATSAPP_PRO     = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Social%20Media%20Pro%20plan%20(%24450%2Fmo).%20Can%20we%20discuss%3F";
 
 const services = [
   {

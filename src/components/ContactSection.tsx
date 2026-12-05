@@ -25,7 +25,7 @@ const ContactSection = ({ isPage = false }: ContactSectionProps) => {
       <div className="grid md:grid-cols-3 gap-5 mb-12">
         {[
           { icon: Mail, label: "Email", value: "blesskimbi10@gmail.com", href: "mailto:blesskimbi10@gmail.com" },
-          { icon: Phone, label: "Phone", value: "+237 675 126 845", href: "tel:+237675126845" },
+          { icon: Phone, label: "Phone", value: "+237 670 270 529", href: "tel:+237670270529" },
           { icon: MapPin, label: "Location", value: "Buea, Cameroon", href: "https://maps.app.goo.gl/bxES9weXquKY1dNq5" },
         ].map(({ icon: Icon, label, value, href }) => (
           <a

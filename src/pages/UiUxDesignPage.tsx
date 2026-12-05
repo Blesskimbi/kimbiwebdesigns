@@ -7,11 +7,11 @@ import ScrollToTop from "@/components/ScrollToTop";
 import LenisSmoothScroll from "@/components/LenisSmoothScroll";
 import { uiUxFaqs as faqs } from "@/data/seo-faqs.mjs";
 
-const WHATSAPP = "https://wa.me/237675126845?text=Hi%20Bless%2C%20I%20am%20interested%20in%20your%20UI%2FAUX%20Design%20service.%20Can%20we%20discuss%3F";
+const WHATSAPP = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20am%20interested%20in%20your%20UI%2FAUX%20Design%20service.%20Can%20we%20discuss%3F";
 
-const WHATSAPP_LANDING = "https://wa.me/237675126845?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Landing%20Page%20Design%20package%20(%24200).%20Can%20we%20discuss%3F";
-const WHATSAPP_FULL    = "https://wa.me/237675126845?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Full%20Website%20Design%20package%20(%24450).%20Can%20we%20discuss%3F";
-const WHATSAPP_SYSTEM  = "https://wa.me/237675126845?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Design%20System%20package%20(%24800).%20Can%20we%20discuss%3F";
+const WHATSAPP_LANDING = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Landing%20Page%20Design%20package%20(%24200).%20Can%20we%20discuss%3F";
+const WHATSAPP_FULL    = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Full%20Website%20Design%20package%20(%24450).%20Can%20we%20discuss%3F";
+const WHATSAPP_SYSTEM  = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Design%20System%20package%20(%24800).%20Can%20we%20discuss%3F";
 
 const services = [
   {

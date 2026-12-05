@@ -7,11 +7,11 @@ import ScrollToTop from "@/components/ScrollToTop";
 import LenisSmoothScroll from "@/components/LenisSmoothScroll";
 import { mobileAppFaqs as faqs } from "@/data/seo-faqs.mjs";
 
-const WHATSAPP = "https://wa.me/237675126845?text=Hi%20Bless%2C%20I%20am%20interested%20in%20Mobile%20App%20Development.%20Can%20we%20discuss%3F";
+const WHATSAPP = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20am%20interested%20in%20Mobile%20App%20Development.%20Can%20we%20discuss%3F";
 
-const WHATSAPP_BASIC    = "https://wa.me/237675126845?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Basic%20App%20package%20(%24800).%20Can%20we%20discuss%3F";
-const WHATSAPP_STANDARD = "https://wa.me/237675126845?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Standard%20App%20package%20(%241%2C500).%20Can%20we%20discuss%3F";
-const WHATSAPP_CUSTOM   = "https://wa.me/237675126845?text=Hi%20Bless%2C%20I%20am%20interested%20in%20a%20Custom%20App%20project.%20Can%20we%20discuss%3F";
+const WHATSAPP_BASIC    = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Basic%20App%20package%20(%24800).%20Can%20we%20discuss%3F";
+const WHATSAPP_STANDARD = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20am%20interested%20in%20the%20Standard%20App%20package%20(%241%2C500).%20Can%20we%20discuss%3F";
+const WHATSAPP_CUSTOM   = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20am%20interested%20in%20a%20Custom%20App%20project.%20Can%20we%20discuss%3F";
 
 const services = [
   {

@@ -628,3 +628,276 @@
   .hljs-emphasis                        { font-style: italic; }
   .hljs-strong                          { font-weight: 600; }
 }
+
+/* ── /connect — the link in bio page ─────────────────────────────────────
+   The landing page for the TikTok, Instagram, Facebook and LinkedIn bios. A
+   personal card rather than a page of the studio site, so it drops the cream
+   ground for white — but it keeps the brand's two colours: the same near-black
+   ink and the same #FF550C orange the rest of the site runs on.
+
+   White carries the page, ink carries the type and the one featured card,
+   orange is the accent and nothing else. Everything here is namespaced
+   connect-, and the tokens are scoped to .connect-scope, so this block cannot
+   reach another page. */
+@layer components {
+  /* Both selectors carry the tokens, not just the page wrapper: the copied-link
+     toast is portalled to <body> to escape the animated containing block, which
+     puts it outside .connect-scope where none of these would resolve. body gets
+     the class only while the page is mounted. */
+  .connect-scope,
+  body.connect-body {
+    --connect-ink: #130f02;
+    --connect-ink-soft: #5f594e;
+    --connect-ink-faint: #9a948a;
+    --connect-line: #ece8e0;
+    --connect-tint-50: #fff8f3;
+    --connect-tint-100: #ffeee3;
+    --connect-tint-200: #ffd4bb;
+    --connect-accent: #ff550c;
+    --connect-accent-deep: #d94306;
+  }
+
+  /* The white ground itself. The backdrop below covers the viewport, but it
+     cannot cover the overscroll area a phone exposes when the page is
+     rubber-banded, and the site's cream flashing above a white page is the
+     giveaway that this is a page of another site. */
+  body.connect-body {
+    background: #ffffff;
+  }
+
+  /* The ground is white and stays white. One shallow warm wash behind the
+     portrait, a fainter one low on the page — enough that the card column is
+     not floating on a flat sheet, far too little to read as an orange page.
+     Sized in px rather than percentages so a desktop viewport does not scale
+     the wash up, and centred on the column rather than pinned to a corner,
+     which on a wide screen reads as a smudge. Fixed, so they stay put while
+     the links scroll.
+
+     rgba(255,255,255,0) rather than the keyword transparent, which some
+     engines interpolate through transparent black and leave a grey rim. */
+  .connect-backdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(520px 300px at 50% -60px, #fff1e7 0%, rgba(255, 255, 255, 0) 72%),
+      radial-gradient(460px 300px at 50% 86%, #fff8f3 0%, rgba(255, 255, 255, 0) 70%),
+      #ffffff;
+  }
+
+  /* ── Link cards ──
+     One shape at two weights. The ordinary card is white on white, held by a
+     hairline. The featured card is that same card inverted onto the ink — the
+     only large dark area on the page, and the reason the eye lands on it
+     first. The accent is left to the pill and to hover. */
+  .connect-card {
+    @apply relative flex w-full items-center gap-4 text-left;
+    padding: 0.9rem 1rem;
+    border-radius: 1.25rem;
+    border: 1px solid var(--connect-line);
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(19, 15, 2, 0.03);
+    transition: border-color 0.28s var(--ease-smooth),
+      box-shadow 0.28s var(--ease-smooth),
+      transform 0.28s var(--ease-smooth),
+      background-color 0.28s var(--ease-smooth);
+  }
+
+  /* Hover is the lift; touch gets the press instead, since a phone never
+     hovers and :active is the only feedback it will see. */
+  @media (hover: hover) {
+    .connect-card:hover {
+      border-color: var(--connect-tint-200);
+      background: var(--connect-tint-50);
+      box-shadow: 0 14px 34px -16px rgba(255, 85, 12, 0.35);
+      transform: translateY(-2px);
+    }
+  }
+
+  .connect-card:active {
+    transform: scale(0.988);
+    box-shadow: 0 2px 8px -4px rgba(255, 85, 12, 0.3);
+  }
+
+  .connect-card:focus-visible {
+    outline: 2px solid var(--connect-accent);
+    outline-offset: 3px;
+  }
+
+  .connect-card-featured {
+    @apply connect-card;
+    padding: 1.1rem 1.15rem;
+    border-color: var(--connect-ink);
+    background: var(--connect-ink);
+    box-shadow: 0 14px 34px -20px rgba(19, 15, 2, 0.55);
+  }
+
+  @media (hover: hover) {
+    .connect-card-featured:hover {
+      border-color: var(--connect-accent);
+      background: #1c1705;
+      box-shadow: 0 18px 40px -18px rgba(255, 85, 12, 0.45);
+    }
+  }
+
+  /* ── Card contents ──
+     Classes rather than colour utilities in the JSX, so the dark featured card
+     can retarget them the way .section-navy does for the rest of the site:
+     one rule, no second component. */
+  .connect-title {
+    @apply block truncate font-medium text-[0.95rem];
+    color: var(--connect-ink);
+  }
+
+  .connect-desc {
+    @apply mt-0.5 block text-[0.78rem] leading-snug;
+    color: var(--connect-ink-soft);
+  }
+
+  .connect-arrow {
+    @apply shrink-0;
+    color: var(--connect-ink-faint);
+    transition: color 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
+  }
+
+  .connect-card:hover .connect-arrow {
+    color: var(--connect-accent-deep);
+    transform: translate(2px, -2px);
+  }
+
+  .connect-card-featured .connect-title {
+    @apply text-[1.0625rem];
+    color: #ffffff;
+  }
+  .connect-card-featured .connect-desc { color: rgba(255, 255, 255, 0.68); }
+  .connect-card-featured .connect-arrow { color: rgba(255, 255, 255, 0.7); }
+  .connect-card-featured:hover .connect-arrow { color: var(--connect-accent); }
+
+  /* The icon tile. Square, near-white, with the glyph in the accent. */
+  .connect-tile {
+    @apply flex shrink-0 items-center justify-center overflow-hidden;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--connect-line);
+    background: linear-gradient(145deg, #ffffff 0%, var(--connect-tint-50) 100%);
+    color: var(--connect-accent);
+    transition: border-color 0.28s var(--ease-smooth), color 0.28s var(--ease-smooth);
+  }
+
+  .connect-card:hover .connect-tile {
+    border-color: var(--connect-tint-200);
+  }
+
+  .connect-card-featured .connect-tile {
+    width: 3rem;
+    height: 3rem;
+    border-color: transparent;
+    background: #ffffff;
+  }
+
+  .connect-featured-pill {
+    @apply inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase;
+    letter-spacing: 0.14em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 9999px;
+    background: var(--connect-accent);
+    color: #ffffff;
+  }
+
+  /* ── Social icon row ──
+     44px, the smallest comfortable touch target, and the number the row is
+     sized around: six of these plus 8px gaps fit on one line down to a 360px
+     screen without wrapping a single icon onto a row of its own. */
+  .connect-social {
+    @apply inline-flex items-center justify-center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    border: 1px solid var(--connect-line);
+    background: #ffffff;
+    color: var(--connect-ink-soft);
+    transition: color 0.25s var(--ease-smooth),
+      border-color 0.25s var(--ease-smooth),
+      background-color 0.25s var(--ease-smooth),
+      transform 0.25s var(--ease-smooth);
+  }
+
+  @media (hover: hover) {
+    .connect-social:hover {
+      color: var(--connect-accent-deep);
+      border-color: var(--connect-tint-200);
+      background: var(--connect-tint-50);
+      transform: translateY(-3px);
+    }
+  }
+
+  .connect-social:active { transform: scale(0.94); }
+
+  .connect-social:focus-visible {
+    outline: 2px solid var(--connect-accent);
+    outline-offset: 2px;
+  }
+
+  /* ── Copy button ── */
+  .connect-copy {
+    @apply inline-flex items-center gap-2 text-[13px] font-medium;
+    padding: 0.65rem 1.1rem;
+    border-radius: 9999px;
+    border: 1px solid var(--connect-line);
+    background: #ffffff;
+    color: var(--connect-ink-soft);
+    transition: color 0.25s var(--ease-smooth),
+      border-color 0.25s var(--ease-smooth),
+      background-color 0.25s var(--ease-smooth);
+  }
+
+  @media (hover: hover) {
+    .connect-copy:hover {
+      color: var(--connect-accent-deep);
+      border-color: var(--connect-tint-200);
+      background: var(--connect-tint-50);
+    }
+  }
+
+  .connect-copy:focus-visible {
+    outline: 2px solid var(--connect-accent);
+    outline-offset: 2px;
+  }
+
+  /* ── Avatar ──
+     The ring is a gradient border rather than a box-shadow, so it keeps its
+     weight at every pixel density, and it runs ink to orange: the page's two
+     colours stated once, at the top, before any card. */
+  .connect-avatar-ring {
+    @apply relative rounded-full;
+    padding: 3px;
+    background: linear-gradient(140deg, var(--connect-ink) 0%, var(--connect-tint-200) 48%, var(--connect-accent) 100%);
+  }
+}
+
+/* The copied-link toast. A single keyframe rather than a library: the page
+   mounts one of these at a time and nothing else on the site uses it. */
+@keyframes connect-toast-in {
+  from { opacity: 0; transform: translate(-50%, 14px) scale(0.96); }
+  to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.connect-toast {
+  animation: connect-toast-in 0.32s var(--ease-smooth) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connect-card,
+  .connect-card-featured,
+  .connect-social,
+  .connect-toast {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .connect-card:hover,
+  .connect-card-featured:hover,
+  .connect-social:hover {
+    transform: none;
+  }
+}

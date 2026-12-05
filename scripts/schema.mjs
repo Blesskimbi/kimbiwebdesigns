@@ -178,6 +178,40 @@ export const STATIC_SCHEMAS = {
     },
   ],
 
+  /**
+   * The link in bio page. ProfilePage is the type Google documents for exactly
+   * this — one page that is about a person and lists where else to find them —
+   * and the sameAs list is the one thing on the page a crawler cannot infer
+   * from the markup, since every profile link is an outbound anchor.
+   */
+  "/connect/": [
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      name: "Bless Kimbi | All My Links",
+      url: `${BASE}/connect/`,
+      description:
+        "Software Developer, Founder and Tech Creator. The portfolio, projects, socials and contact links for Bless Kimbi, all in one place.",
+      inLanguage: "en",
+      mainEntity: {
+        ...provider,
+        jobTitle: "Software Developer",
+        image: `${BASE}/blesskimbi.png`,
+        description:
+          "Building digital experiences, exploring technology and sharing my journey along the way.",
+        worksFor: { "@id": BUSINESS_ID },
+        sameAs: [
+          "https://instagram.com/blesskimbi",
+          "https://www.tiktok.com/@blesskimbi",
+          "https://www.linkedin.com/in/bless-kimbi-09413936a/",
+          "https://www.facebook.com/blesskimbi",
+          "https://github.com/Blesskimbi",
+          "https://www.youtube.com/@blesskimbi",
+        ],
+      },
+    },
+  ],
+
   "/contact/": [
     {
       "@context": "https://schema.org",
@@ -192,7 +226,7 @@ export const STATIC_SCHEMAS = {
         "@id": BUSINESS_ID,
         name: "Bless Kimbi Web Developer",
         url: BASE,
-        telephone: "+237675126845",
+        telephone: "+237670270529",
         email: "blesskimbi10@gmail.com",
         address: {
           "@type": "PostalAddress",

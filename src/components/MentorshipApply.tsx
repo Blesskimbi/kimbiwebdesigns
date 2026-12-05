@@ -3,7 +3,7 @@ import { Copy, MessageCircle } from "lucide-react";
 import { MENTORSHIP_WHATSAPP, applyLink, applyTemplate } from "@/data/mentorship.mjs";
 
 /** Pretty-printed version of the number the wa.me links use. */
-const DISPLAY_NUMBER = "+237 675 126 845";
+const DISPLAY_NUMBER = "+237 670 270 529";
 
 /**
  * The closing block of /community/: what to put in the first message, and the
