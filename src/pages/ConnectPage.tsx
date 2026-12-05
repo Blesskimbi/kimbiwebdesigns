@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Heart } from "lucide-react";
+import { Heart, Info } from "lucide-react";
 import ConnectProfile from "@/components/connect/ConnectProfile";
 import ConnectLinkCard from "@/components/connect/ConnectLinkCard";
 import { CONNECT_LINKS, visibleLinks } from "@/data/connect-links";
@@ -96,6 +96,24 @@ const ConnectPage = () => {
               />
             ))}
           </section>
+
+          {/* WhatsApp, and anything else that hands off to another app, fails
+              to open from inside the TikTok and Instagram in-app browsers:
+              they intercept the redirect and show an error rather than
+              handing it to the system. Nothing on this page can fix that, so
+              it tells the visitor the one thing that does. */}
+          <aside className="connect-note mt-5 animate-in fade-in fill-mode-both duration-500 motion-reduce:animate-none" style={{ animationDelay: "900ms" }}>
+            <Info size={16} className="connect-note-icon" aria-hidden="true" />
+            <span>
+              <span className="connect-note-title">A link not opening?</span>
+              <span className="connect-note-body">
+                TikTok and Instagram open links inside their own browser, which can
+                block WhatsApp. Tap the <strong>three-dots menu</strong> in the
+                corner, choose <strong>Open in browser</strong> to switch to Safari
+                or Chrome, then tap the link again.
+              </span>
+            </span>
+          </aside>
 
           <footer className="mt-12 flex flex-col items-center gap-2 text-center">
             <p className="inline-flex items-center gap-1.5 text-[0.8rem] text-[var(--connect-ink-faint)]">

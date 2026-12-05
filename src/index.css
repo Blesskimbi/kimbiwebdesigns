@@ -805,6 +805,39 @@
     color: #ffffff;
   }
 
+  /* ── In-app browser note ──
+     Quiet, and shown to everyone rather than behind a user-agent sniff: most
+     of this page's traffic arrives inside TikTok's or Instagram's own browser,
+     so the advice is relevant far more often than not, and a wrong sniff on a
+     browser that does work is worse than a line of text that is ignored. */
+  .connect-note {
+    @apply flex items-start gap-3 text-left;
+    padding: 0.85rem 1rem;
+    border-radius: 1.25rem;
+    border: 1px solid var(--connect-tint-200);
+    background: var(--connect-tint-50);
+  }
+
+  .connect-note-icon {
+    @apply mt-0.5 shrink-0;
+    color: var(--connect-accent);
+  }
+
+  .connect-note-title {
+    @apply block text-[0.8rem] font-medium;
+    color: var(--connect-ink);
+  }
+
+  .connect-note-body {
+    @apply mt-1 block text-[0.75rem] leading-relaxed;
+    color: var(--connect-ink-soft);
+  }
+
+  .connect-note-body strong {
+    @apply font-medium;
+    color: var(--connect-ink);
+  }
+
   /* ── Social icon row ──
      44px, the smallest comfortable touch target, and the number the row is
      sized around: six of these plus 8px gaps fit on one line down to a 360px
