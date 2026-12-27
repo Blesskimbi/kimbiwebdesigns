@@ -442,6 +442,28 @@ const seen = new Set();
 let written = 0;
 const issues = [];
 
+// City pages link to named project pages by slug. The slugs live in
+// cities.mjs, the projects live in Supabase, and nothing connects the two — so
+// hiding or renaming a project would quietly leave a dead link on a location
+// page. Check them against the routes actually being written. Skipped when
+// Supabase is unreachable, since then no project routes exist to check against
+// and every slug would report as missing.
+// `r.path !== "/projects/"` matters: the listing page starts with the same
+// prefix, so without it the set is never empty and the check runs against a
+// set holding only the index — reporting every real project as missing.
+const projectPaths = new Set(
+  routes.filter((r) => r.path.startsWith("/projects/") && r.path !== "/projects/").map((r) => r.path),
+);
+if (projectPaths.size > 0) {
+  for (const city of cities) {
+    for (const { slug } of city.work ?? []) {
+      if (!projectPaths.has(`/projects/${slug}/`)) {
+        issues.push(`${cityPath(city.slug)} — links to /projects/${slug}/, which is not a published project`);
+      }
+    }
+  }
+}
+
 for (const route of routes) {
   if (seen.has(route.path)) continue;
   seen.add(route.path);

@@ -31,6 +31,17 @@ update posts
    set faqs = replace(faqs::text, 'https://wa.me/+237675126845', 'https://wa.me/237670270529')::jsonb
  where faqs::text like '%wa.me/+237675126845%';
 
+-- 1b. Any remaining wa.me link written with a leading "+". The six above are
+--     the only ones in the table today and statement 1 fixes their format as
+--     well as the number, but this catches a post written with the "+" later.
+update posts
+   set content = replace(content, 'https://wa.me/+237670270529', 'https://wa.me/237670270529')
+ where content like '%wa.me/+237670270529%';
+
+update posts
+   set faqs = replace(faqs::text, 'https://wa.me/+237670270529', 'https://wa.me/237670270529')::jsonb
+ where faqs::text like '%wa.me/+237670270529%';
+
 -- 2. The 300,000 FCFA starting price, which contradicted the 150,000 FCFA the
 --    city pages and the website-cost post both state. Confirmed with Bless on
 --    27 Dec 2026: 150,000 FCFA is the real floor. The same edits are already in

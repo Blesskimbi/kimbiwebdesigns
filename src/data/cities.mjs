@@ -35,6 +35,39 @@ export const cities = [
       "Buea sits at the centre of Cameroon's tech scene. The University of Buea keeps a steady stream of developers and designers in town, and the community around Silicon Mountain means local businesses are used to dealing with people who build software. That is good news if you are hiring: you can ask for references and actually check them.",
       "It also means the bar is higher than it looks. A Buea business with a slow, template-built site is competing against neighbours whose customers already expect a site to load quickly on a phone, on a normal mobile connection, without a lot of patience.",
       "Most of my clients here are small and medium businesses: shops, service providers, schools, and startups getting their first real web presence. The work is the same either way, custom design rather than a template, built mobile-first, with the SEO groundwork done during the build instead of bolted on afterwards.",
+      `What that costs is the question I get asked first, so here is the answer before you have to ask: ${PRICE_LADDER_SENTENCE}. Those figures hold wherever you are. You get an itemised quote, within 24 hours, before anything starts.`,
+      "Being in Buea changes one thing worth knowing about. Ranking for \"web designer Buea\" or \"printer in Buea\" is mostly not about the website at all: it is a filled-in Google Business Profile, the same phone number and business name everywhere it appears online, and pages that actually say where you work. I set up the part that lives on your site during the build, and tell you plainly what you have to do yourself for the rest. No one can promise you first place, and anyone who does is selling something.",
+    ],
+    /**
+     * Project pages worth opening from here, named by slug.
+     *
+     * Deliberately labelled "recent work" and not "Buea clients": Smart
+     * Engineering is genuinely a Buea firm and its own page says so, but
+     * nothing on file records the city for the others, and a location claim
+     * that a reader could disprove is the worst kind to make. gen-routes
+     * checks every slug against the projects table at build time.
+     */
+    work: [
+      {
+        slug: "smart-engineering",
+        title: "Smart Engineering",
+        note: "A construction and civil engineering firm here in Buea, built to win contracts: recent projects, credentials and a quote request that never scrolls out of reach.",
+      },
+      {
+        slug: "new-havard-bilingual-school",
+        title: "New Havard Bilingual School",
+        note: "A bilingual nursery and primary school in Limbe, laid out around the admissions cycle with a persistent Enrol Now.",
+      },
+      {
+        slug: "elorita-cosmetics",
+        title: "Elorita Cosmetics",
+        note: "A cosmetics storefront with browsable collections, a new arrivals rail and currency switching in the header.",
+      },
+      {
+        slug: "docley",
+        title: "Docley",
+        note: "An AI academic editor — a working web app rather than a brochure site, with diagnostics, pricing and sign-up.",
+      },
     ],
     /** Why this city specifically. Three short points, city-specific. */
     highlights: [
@@ -259,6 +292,86 @@ export const cities = [
       {
         q: "Can I update the website myself?",
         a: "Yes, and here in particular I would push for it. Every build comes with an admin area and a handover so you can change prices, publish news and update contact details without waiting on me.",
+      },
+    ],
+  },
+
+  /**
+   * Added 27 Dec 2026. Search Console showed 78 impressions from searches
+   * containing "Kumba" against no page that mentions it — the site was being
+   * shown for a town it never named. Bless confirmed he takes Kumba work.
+   */
+  {
+    slug: "kumba",
+    name: "Kumba",
+    region: "South West",
+    title: "Web Designer in Kumba, Cameroon | Bless Kimbi",
+    description:
+      "Web designer for Kumba businesses. Fast, mobile-first sites in English, built to be found by buyers outside town. Worked remotely from Buea. Free quote in 24 hours.",
+    heading: "Web Designer in Kumba",
+    lead: "Kumba trades with people who are not in Kumba, and that is exactly what a website is for.",
+    body: [
+      "Kumba is the commercial centre of Meme division and one of the busiest trading towns in the South West. A great deal of business there is done face to face, in the market and on the street, and it works. The limit is reach: a buyer two towns away, or in Douala, or outside the country, has no way to find you unless something of yours exists online for them to find.",
+      "That is the gap a website closes, and it is why the most useful site for a Kumba business is usually not a shop. It is a page that establishes you are real and makes you contactable: what you sell or do, who you have done it for, a phone number that works, and a WhatsApp button. Enquiries first. A full online store is worth building later, once you know what people ask for most.",
+      "Kumba is an English-speaking market, and that is worth pressing. Most of the agencies competing for Cameroonian search traffic publish mainly in French, which leaves well-written English pages a clearer run at the searches your customers actually make.",
+      "I build for the connection people really have, not the one a demo assumes. Pages kept light, images compressed and sized properly, and everything checked on a mid-range Android phone on mobile data. If it is slow there, it is not finished.",
+    ],
+    highlights: [
+      {
+        title: "Found beyond the market",
+        text: "Built around the searches a buyer outside Kumba would actually type, so the people who cannot walk past your shop can still find you.",
+      },
+      {
+        title: "Enquiries before checkout",
+        text: "A WhatsApp-first enquiry flow costs a fraction of a full store and converts better while you are finding out what customers ask for.",
+      },
+      {
+        title: "Light enough for mobile data",
+        text: "Compressed images and lean pages, tested on a mid-range Android phone rather than a fast laptop.",
+      },
+    ],
+    work: [
+      {
+        slug: "tfc-sarl",
+        title: "TFC SARL",
+        note: "An agriculture business site — the kind of trading operation that needs to look credible to a buyer who has never visited.",
+      },
+      {
+        slug: "kenbiz-engineering",
+        title: "Kenbiz Engineering",
+        note: "A construction and engineering firm, structured around its project record and a clear route to a quote.",
+      },
+      {
+        slug: "pendra-packaging",
+        title: "Pendra Packaging",
+        note: "A packaging business selling to other businesses, with the catalogue and the enquiry path kept simple.",
+      },
+      {
+        slug: "elorita-cosmetics",
+        title: "Elorita Cosmetics",
+        note: "A cosmetics storefront, for when enquiries have outgrown WhatsApp and a real shop earns its keep.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Are you based in Kumba?",
+        a: "No. I am based in Buea and work with Kumba clients remotely, over WhatsApp, email and calls. The scope, timeline and written quote are the same as for any other project. I would rather say that plainly than imply an office in Kumba that does not exist.",
+      },
+      {
+        q: "How much does a website cost in Kumba?",
+        a: `The same as anywhere else: ${PRICE_LADDER_SENTENCE}. Price follows scope, not location, and you get an itemised quote before work starts.`,
+      },
+      {
+        q: "Do I need an online store, or just a website?",
+        a: "For most Kumba businesses, a website first. It costs far less, it is what people find on Google, and a good enquiry flow into WhatsApp converts better than a store nobody has found yet. Once you can see what customers keep asking for, building a store around that is a much safer bet than guessing up front.",
+      },
+      {
+        q: "Will the site work for customers on a weak connection?",
+        a: "That is the standard I build to. Images are compressed and sized, pages are kept light, and everything is checked on a mid-range Android phone on mobile data rather than on a fast laptop.",
+      },
+      {
+        q: "Can I update the website myself?",
+        a: "Yes. Every build comes with an admin area and a walkthrough, and you own the domain, the files and the accounts. Changing a price or posting an update should never mean waiting for me to pick up the phone.",
       },
     ],
   },

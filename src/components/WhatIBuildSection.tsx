@@ -1,8 +1,10 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { STARTING_PRICE } from "@/data/pricing.mjs";
+import { cities, cityPath } from "@/data/cities.mjs";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -131,7 +133,28 @@ const WhatIBuildSection = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-3 items-center mt-12">
+        {/* The location pages were reachable only from the footer. Buea is the
+            best-performing page on the site after the homepage — 219
+            impressions at position 13.8 — and nothing in the body of the
+            homepage pointed at it. Buea leads because it is the one he is
+            actually in. */}
+        <div className="mt-12 pt-8 border-t border-border">
+          <h3 className="font-display font-bold text-lg text-navy mb-4">Where I work</h3>
+          <ul className="flex flex-wrap gap-2">
+            {cities.map(({ slug, name }: { slug: string; name: string }) => (
+              <li key={slug}>
+                <Link
+                  to={cityPath(slug)}
+                  className="inline-block font-body text-sm text-navy border border-border rounded-full px-4 py-1.5 hover:border-primary hover:text-primary transition-colors"
+                >
+                  {name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex flex-wrap gap-3 items-center mt-10">
           <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-green">
             Get a quote on WhatsApp <ArrowRight size={14} />
           </a>

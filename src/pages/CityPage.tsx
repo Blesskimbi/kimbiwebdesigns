@@ -108,6 +108,47 @@ const CityPage = ({ slug }: { slug: string }) => {
             </div>
           </section>
 
+          {/* ── Recent work ──────────────────────────────────────────────────
+              Real project pages, named in cities.mjs. The heading says "recent
+              work" and not "clients in {city}" on purpose: these are genuine
+              builds, but nothing on file records which city each client is in,
+              and inventing that would be the one claim on the page a reader
+              could catch out. gen-routes checks every slug here against the
+              projects table at build time, so a hidden or renamed project
+              surfaces as a build warning rather than a dead link. */}
+          {(city.work?.length ?? 0) > 0 && (
+            <section className="max-w-3xl mx-auto px-6 mb-20">
+              <h2 className="heading-serif text-2xl md:text-3xl mb-3">Recent work</h2>
+              <p className="text-muted-foreground font-body leading-relaxed mb-6">
+                A few recent builds. Every one is a live site you can open.
+              </p>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {city.work.map(({ slug, title, note }: { slug: string; title: string; note: string }) => (
+                  <li key={slug}>
+                    <Link
+                      to={`/projects/${slug}/`}
+                      className="block internal-card !py-4 hover:border-primary transition-colors h-full"
+                    >
+                      <span className="flex items-center justify-between gap-3">
+                        <span className="font-body text-navy text-sm font-semibold">{title}</span>
+                        <ArrowRight className="w-4 h-4 text-muted-foreground shrink-0" />
+                      </span>
+                      <span className="block font-body text-muted-foreground text-sm mt-1 leading-snug">
+                        {note}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                to="/projects/"
+                className="inline-flex items-center gap-2 mt-6 font-body text-sm text-primary hover:underline"
+              >
+                See all projects <ArrowRight className="w-4 h-4" />
+              </Link>
+            </section>
+          )}
+
           {/* ── Services, linking out to the detail pages ────────────────── */}
           <section className="max-w-3xl mx-auto px-6 mb-20">
             <h2 className="heading-serif text-2xl md:text-3xl mb-6">

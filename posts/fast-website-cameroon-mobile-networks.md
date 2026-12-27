@@ -1,19 +1,19 @@
 ---
-title: How to Make a Website Fast on Cameroonian Mobile Networks
+title: Why Your Website Is Slow on Mobile Data in Cameroon
 slug: fast-website-cameroon-mobile-networks
 excerpt: >-
-  Your site is tested on office wifi and used on mobile data outside a shop.
-  Here is where the seconds actually go, and how to get them back.
+  It loads instantly for you and crawls for your customer. Here is where the
+  megabytes go, what to cut first, and how to test it on a real phone.
 category: Web Development
 author: Bless Kimbi
 date: '2026-09-05'
 imageUrl: /blog-cover-fast-website-cameroon-mobile-networks.png
 readTime: 5 min read
 focusKeyword: website speed cameroon
-seoTitle: Fast Websites on Cameroon Mobile Networks
+seoTitle: Why Your Website Is Slow on Mobile Data in Cameroon
 metaDescription: >-
-  Why your site feels slow on mobile data in Cameroon, where the megabytes
-  actually go, and how to fix the weight rather than blame the network.
+  Your site is fine on office wifi and slow on mobile data. Here is where the
+  megabytes go, what to cut first, and how to test on a real phone.
 tags:
   - website speed
   - mobile-first design
@@ -53,13 +53,15 @@ faqs:
     q: 'Can a slow website be fixed, or does it need rebuilding?'
 ---
 
-# How to Make a Website Fast on Cameroonian Mobile Networks
+# Why Your Website Is Slow on Mobile Data in Cameroon
 
-Most websites are tested on a laptop, on office wifi, by someone sitting next to the router. Most websites are then used on a mid range Android phone, on mobile data, by someone standing outside a shop deciding whether to bother.
+Your website loads instantly when you check it. It loads instantly for your developer too. Then a customer standing outside your shop taps the link, waits, and closes it.
 
-Those are different products. A site that feels instant in the first situation can be unusable in the second, and the person who leaves does not send you an email explaining why.
+Nothing is broken, and the network is probably not the culprit either. You are testing on a laptop, on office wifi, next to the router. Your customer is on a mid range Android phone, on mobile data, inside a building, with somewhere else to be. Those are two different products, and only one of them is the one that earns you money.
 
-Almost everything that makes a site slow here is something you can see and fix. Here is what to look at, in the order that pays.
+The person who gives up does not email you to explain. They just stop being a customer, and you never find out it happened.
+
+The useful part: almost everything making the page slow is something you can see, measure and fix, usually without rebuilding anything. Here is where the seconds actually go, in the order worth fixing them.
 
 ## Key takeaways
 

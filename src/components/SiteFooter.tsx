@@ -44,7 +44,7 @@ const legalLinks = [
 
 const socialLinks = [
   { label: "Instagram", href: "https://ig.me/m/blesskimbi", icon: Instagram },
-  { label: "WhatsApp", href: "https://wa.me/+237670270529", icon: MessageCircle },
+  { label: "WhatsApp", href: "https://wa.me/237670270529", icon: MessageCircle },
   { label: "GitHub", href: "https://github.com/Blesskimbi", icon: Github },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/bless-kimbi-09413936a/", icon: Linkedin },
 ];
