@@ -132,6 +132,28 @@ Before you pay any deposit or sign any agreement, ask these questions:
 6. **How long will the project take?** Get a realistic timeline in writing.
 7. **Do you have experience with businesses in my industry?** Relevant experience matters.
 
+## Ask for References, and Actually Call Them
+
+A confident agency or freelancer will have no problem putting you in touch with past clients. Ask for two or three, and then actually contact them. Four questions are enough:
+
+- Was the project delivered on time and on budget?
+- How was communication during the build?
+- Did the website perform as expected after launch?
+- Would they hire the same person again?
+
+The last one tells you the most. People are polite about the first three.
+
+## Make Sure You Own Everything After Launch
+
+Once your website is built and paid for, all of this should be yours:
+
+- The domain name, registered in your name or your company's
+- The hosting account
+- All website files and code
+- All content, images and branding
+
+Some designers keep control of the domain or hosting as a way of locking clients in, so that leaving means starting again. It is not always malicious, and it is sometimes just how they have always worked, but the effect on you is the same. Make sure your contract says plainly that everything transfers to you on final payment, and that you can see the domain registered in your own name when the project ends.
+
 ## Portfolio: Recent Work by Bless Kimbi
 
 Below are real websites delivered to clients: responsive, fast, and built around business goals:

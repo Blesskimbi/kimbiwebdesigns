@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/blog/how-to-choose-web-designer-cameroon",
+      "destination": "/blog/web-design-agency-in-cameroon",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/dashboard/:path*",
