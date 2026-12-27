@@ -17,6 +17,8 @@
  * Plain .mjs so the Node build scripts can import it directly.
  */
 
+import { PRICE_LADDER_SENTENCE } from "./pricing.mjs";
+
 export const cities = [
   {
     slug: "buea",
@@ -56,7 +58,7 @@ export const cities = [
       },
       {
         q: "How much does a website cost in Buea?",
-        a: "The same as anywhere else I work: a simple business site starts from around 150,000 FCFA, a fuller professional site with SEO from around 400,000 FCFA, and e-commerce from around 1,200,000 FCFA. The figure depends on scope, not on your postcode. You get an itemised quote before anything starts.",
+        a: `The same as anywhere else I work: ${PRICE_LADDER_SENTENCE}. The figure depends on scope, not on your postcode. You get an itemised quote before anything starts.`,
       },
       {
         q: "Do you work with startups and student founders?",
@@ -252,7 +254,7 @@ export const cities = [
       },
       {
         q: "How much does a website cost in Bamenda?",
-        a: "The same as anywhere else: from around 150,000 FCFA for a simple business site, from around 400,000 FCFA for a fuller professional site with SEO. Price follows scope, not location, and you get an itemised quote before work starts.",
+        a: `The same as anywhere else: ${PRICE_LADDER_SENTENCE}. Price follows scope, not location, and you get an itemised quote before work starts.`,
       },
       {
         q: "Can I update the website myself?",

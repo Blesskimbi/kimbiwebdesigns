@@ -2,12 +2,26 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { cities } from "@/data/cities.mjs";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/**
+ * The three figures, each one checkable.
+ *
+ * "Client Satisfaction 97%" used to sit in the middle slot with nothing behind
+ * it — no survey, no review set, no source. An unsourced percentage is the
+ * first thing a sceptical reader or an AI assistant picks at, and it was the
+ * only claim on the homepage that could not be verified from the site itself.
+ * Cities served replaces it and is derived from cities.mjs, so it counts the
+ * location pages that actually exist and cannot drift when one is added.
+ *
+ * 24h is the response-time commitment the city pages already make ("free quote
+ * within 24 hours"), so it says the same thing in both places.
+ */
 const stats = [
   { value: 50, suffix: "+", label: "Projects Delivered" },
-  { value: 97, suffix: "%", label: "Client Satisfaction" },
+  { value: cities.length, suffix: "", label: "Cities Served" },
   { value: 24, suffix: "h", label: "Average Response Time" },
 ];
 
@@ -39,7 +53,14 @@ const Counter = ({ value, suffix, label }: { value: number; suffix: string; labe
   return (
     <div className="text-center">
       <div className="font-display font-bold text-3xl md:text-4xl text-white mb-1">
-        <span ref={numRef}>0</span>{suffix}
+        {/* Rendered at its real value, not 0.
+            The count-up starts from 0 on scroll, but the prerenderer walks the
+            page in 60 ms steps and snapshots long before a 1.6 s tween lands,
+            so whatever sits here is what crawlers read. It used to read "0+"
+            and "0%" — the homepage told Google it had delivered no projects.
+            Starting from the true number means the static HTML is right
+            whether or not the animation ever runs. */}
+        <span ref={numRef}>{value}</span>{suffix}
       </div>
       <div className="font-body text-xs md:text-sm text-[#A69CAA]">{label}</div>
     </div>

@@ -372,6 +372,17 @@ const main = async () => {
   await browser.close();
   server.close();
 
+  // dist/404.html is the file Vercel serves, with a 404 status, for anything
+  // that does not resolve. gen-routes wrote it unfilled and also wrote
+  // dist/404/index.html so that it came through this loop like any other
+  // route; copy the filled version over the flat one so the served 404 carries
+  // real markup rather than an empty #root.
+  const filled404 = join(distDir, "404", "index.html");
+  if (existsSync(filled404)) {
+    writeFileSync(join(distDir, "404.html"), readFileSync(filled404, "utf-8"));
+    console.log("  ✓ dist/404.html updated from the prerendered /404/");
+  }
+
   console.log(`[prerender] Filled ${done}/${routes.length} routes.`);
   if (issues.length) {
     console.warn(`[prerender] ${issues.length} issue(s):`);

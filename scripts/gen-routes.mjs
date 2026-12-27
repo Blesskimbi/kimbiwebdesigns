@@ -475,6 +475,62 @@ for (const route of routes) {
 
 console.log(`[gen-routes] Wrote ${written} route pages (+ homepage from vite).`);
 
+/* ── 404 ────────────────────────────────────────────────────────────────── */
+
+// A real "not found" page, which the site did not have. src/pages/NotFound.tsx
+// has existed all along, but vercel.json rewrote every unmatched URL to
+// /index.html, so a made-up address answered with the HOMEPAGE's prerendered
+// markup under an HTTP 200. To Google that is not a 404, it is a second copy of
+// the homepage on an infinite number of URLs. The rewrite is now scoped to
+// /dashboard, and Vercel serves dist/404.html — with a genuine 404 status — for
+// everything else that does not resolve to a file.
+//
+// Two files are written from one build:
+//   dist/404/index.html  so prerender.mjs discovers it like any other route
+//                        and fills #root with the real NotFound markup
+//   dist/404.html        the copy Vercel actually serves, which prerender
+//                        overwrites from the filled version once it has run
+//
+// Writing the second one here as well means a build where prerender is skipped
+// (no Chromium, as happens in some containers) still ships a working 404 that
+// renders client-side, rather than no 404 page at all.
+const notFoundHtml = (() => {
+  const title = "404 Not Found | Bless Kimbi";
+  const description =
+    "This page does not exist. Try the homepage, the projects, or get in touch.";
+
+  let html = buildHtml(template, {
+    path: "/404/",
+    title,
+    description,
+    image: OG_IMAGE,
+    schemas: [],
+  });
+
+  // A 404 must not be indexed, must not claim a canonical of its own, and must
+  // not carry a breadcrumb trail to a page that is not there.
+  html = html
+    .replace(
+      /(<meta\s+name="(?:robots|googlebot|bingbot)"\s+content=")[^"]*(")/gi,
+      "$1noindex, follow$2",
+    )
+    .replace(/\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, "")
+    // Matched with a guard that forbids crossing a closing tag before
+    // "BreadcrumbList" is seen. Without it the lazy match starts at the
+    // template's first JSON-LD block (LocalBusiness) and swallows the Person
+    // and WebSite blocks on its way to the breadcrumb.
+    .replace(
+      /\s*<script type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*?BreadcrumbList[\s\S]*?<\/script>/i,
+      "",
+    );
+
+  return html;
+})();
+
+writeRoute("/404/", notFoundHtml);
+writeFileSync(join(distDir, "404.html"), notFoundHtml);
+console.log("  ✓ /404/ (and dist/404.html)");
+
 /* ── ads.txt ────────────────────────────────────────────────────────────── */
 
 // AdSense refuses to serve on a domain whose /ads.txt does not name the

@@ -27,8 +27,10 @@ faqs:
   - a: >-
       Prices vary widely. Freelancers may charge as little as 50,000 to 150,000
       FCFA for simple sites, while professional agencies typically charge
-      250,000 to 1,000,000 FCFA+ depending on complexity. Bless Kimbi offers
-      mid-range professional pricing starting from 300,000 FCFA.
+      250,000 to 1,000,000 FCFA+ depending on complexity. Bless Kimbi's pricing starts
+      from 150,000 FCFA for a simple business site, around 400,000 FCFA for a
+      fuller professional site with SEO, and around 1,200,000 FCFA for
+      e-commerce.
     q: How much does a web design agency charge in Cameroon?
   - a: >-
       Look for a real portfolio with live websites, clear pricing, a written
@@ -162,17 +164,17 @@ For a broader view of what professional web development agencies deliver across 
 
 ## Web Design Pricing Comparison: Cameroon Market 2026
 
-| Service | Budget Option | Mid-Range | Premium (Bless Kimbi) |
+| Service | Budget Option | Mid-Range | Bless Kimbi |
 |---|---|---|---|
-| 5-Page Business Website | 100,000 to 200,000 FCFA | 250,000 to 450,000 FCFA | 300,000 to 500,000 FCFA |
-| E-commerce Store | 300,000 to 500,000 FCFA | 500,000 to 900,000 FCFA | 600,000 to 1,200,000 FCFA |
+| 5-Page Business Website | 100,000 to 200,000 FCFA | 250,000 to 450,000 FCFA | From 150,000 FCFA |
+| E-commerce Store | 300,000 to 500,000 FCFA | 500,000 to 900,000 FCFA | From 1,200,000 FCFA |
 | SEO Setup | Often not included | Partially included | Fully included |
 | Mobile Optimisation | Basic only | Good | Excellent, mobile-first |
 | Post-Launch Support | None | 1 month | 3+ months available |
 
 ## Common Mistakes Cameroonian Businesses Make When Hiring a Web Agency
 
-**1. Choosing based on price alone.** A 50,000 FCFA website will cost you far more in lost customers than a professional 300,000 FCFA site would have.
+**1. Choosing based on price alone.** A 50,000 FCFA website will cost you far more in lost customers than a professional 150,000 FCFA site would have.
 
 **2. Not checking the portfolio.** Always look at live, working websites before hiring.
 
