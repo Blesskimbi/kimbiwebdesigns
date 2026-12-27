@@ -108,9 +108,13 @@ async function getBlogEntries() {
 
   return readdirSync(postsDir)
     .filter((f) => f.endsWith(".md"))
-    .map((f) => {
-      const raw  = readFileSync(join(postsDir, f), "utf-8");
-      const { data } = matter(raw);
+    .map((f) => ({ f, data: matter(readFileSync(join(postsDir, f), "utf-8")).data }))
+    // Unpublished drafts stay out of the sitemap. The Supabase query above
+    // filters on status and this fallback did not, so a draft committed to the
+    // repo would have been advertised to Google on any build where Supabase
+    // was unreachable — pointing at a URL that returns a 404.
+    .filter(({ data }) => data.status !== "draft")
+    .map(({ f, data }) => {
       const slug = data.slug || f.replace(".md", "");
       const date = data.date ? new Date(data.date).toISOString().split("T")[0] : null;
       return { url: `/blog/${slug}/`, changefreq: "monthly", priority: 0.6, lastmod: date };

@@ -287,8 +287,15 @@ async function getBlogRoutes() {
 
   return readdirSync(postsDir)
     .filter((f) => f.endsWith(".md"))
-    .map((f) => {
-      const { data, content } = matter(readFileSync(join(postsDir, f), "utf-8"));
+    // The filename is carried alongside the parsed front matter because it is
+    // the slug fallback for a post that does not name one.
+    .map((f) => ({ f, ...matter(readFileSync(join(postsDir, f), "utf-8")) }))
+    // An unpublished draft must not get a URL. The Supabase path above already
+    // filters on status; this fallback did not, so a draft committed to
+    // posts/*.md would have been given a route and a sitemap entry on any
+    // build where Supabase was unreachable.
+    .filter(({ data }) => data.status !== "draft")
+    .map(({ f, data, content }) => {
       const slug = data.slug || f.replace(".md", "");
       const title = data.seoTitle || data.title || slug;
       const description = data.metaDescription || data.description || data.excerpt || "";
