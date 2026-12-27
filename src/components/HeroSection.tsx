@@ -2,7 +2,25 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ArrowRight } from "lucide-react";
 
-const words = ["Modern", "Unique", "Functional"];
+/**
+ * The rotating half of the headline.
+ *
+ * These were adjectives — Modern, Unique, Functional — in front of a fixed
+ * "Web Designer". So the one thing the H1 never said was what Bless actually
+ * does for a living: Search Console showed the site ranking for his name and
+ * for design, and nothing at all for full-stack or mobile development, because
+ * neither phrase appeared in the homepage's heading or title.
+ *
+ * Rotating the roles instead puts all three in front of a visitor and leaves
+ * the animation untouched. "Full-Stack Developer" is first deliberately: the
+ * prerenderer snapshots whatever is showing, so index 0 is the phrase that ends
+ * up in the static HTML a crawler reads.
+ *
+ * "Web Designer" stays in the rotation rather than being dropped — searches
+ * containing "design" drew 329 impressions against 73 for "develop", so it is
+ * still the term most people find him with.
+ */
+const words = ["Full-Stack Developer", "Mobile App Developer", "Web Designer"];
 
 const promoCards = [
   {
@@ -140,29 +158,52 @@ const HeroSection = () => {
         <div className="max-w-[1180px] mx-auto px-6 sm:px-10">
           {/* The text column takes the larger share. Instrument Sans sets
               noticeably wider than a serif at the same size, and the longest
-              state of the headline — "Functional Web Designer" — needs ~604px
-              at 52px. An even split left it at 518px, which forced the line to
-              break after "Web". */}
+              state of the headline needs the room: an even split left the
+              column at 518px, which forced the line to break mid-phrase. */}
           <div className="grid lg:grid-cols-[1.12fr_0.88fr] gap-10 lg:gap-14 items-center py-14 md:py-20">
             <div className="max-w-[640px]">
-              {/* 48px, not larger: the second line has to hold its longest
-                  rotation state, "Functional Web Designer", which measures
-                  558px here against a 585px column. At 52px it was 604px and
-                  the line reflowed to three every time that word came round. */}
+              {/* 48px, not larger. The second line has to hold its longest
+                  rotation state, now "Mobile App Developer" — shorter than the
+                  old "Functional Web Designer", which measured 558px against a
+                  585px column, so the roles fit with more room than the
+                  adjectives had. The whole line is gold now rather than one
+                  gold word in front of navy text: the role is a single phrase,
+                  so splitting it across two colours would break it mid-title. */}
               <h1 className="font-display text-[34px] sm:text-[42px] lg:text-[48px] text-navy leading-[1.08] tracking-[-0.028em] mb-6">
                 Hi, I&apos;m Bless Kimbi
                 <br />
-                <span ref={dynamicTextRef} className="text-gold inline-block">{words[index]}</span>{" "}
-                Web Designer
+                {/* The heading says all three roles once, and the animation
+                    shows them one at a time.
+                    Two reasons they are split this way. A heading whose text
+                    mutates every 3.5 seconds is re-announced on every change by
+                    a screen reader, which is why the rotating span is
+                    aria-hidden and the stable phrase carries the accessible
+                    name. And the prerenderer sits on the page for longer than
+                    one rotation, so whichever word happened to be showing at
+                    snapshot time is what used to end up in the static HTML —
+                    the first build after this change captured "Web Designer",
+                    the next might not. The static phrase makes the HTML say the
+                    same thing every build, whatever the animation is doing. */}
+                <span className="sr-only">
+                  Full-Stack Developer, Mobile App Developer and Web Designer
+                </span>
+                <span
+                  aria-hidden="true"
+                  ref={dynamicTextRef}
+                  className="text-gold inline-block"
+                >
+                  {words[index]}
+                </span>
               </h1>
 
               <p className="font-body text-navy text-base md:text-[17px] font-medium mb-3">
-                Websites that rank on Google and convert.
+                Websites, web apps and mobile apps that rank on Google and convert.
               </p>
 
               <p className="font-body text-muted-foreground text-[15px] md:text-base leading-relaxed mb-9 max-w-lg">
-                Based in Cameroon, I build fast, professional websites and web apps that turn
-                visitors into paying clients for businesses across Africa and worldwide.
+                I&apos;m a full-stack developer and web designer based in Buea, Cameroon. I build
+                websites, web apps and mobile apps for businesses and founders in Cameroon and
+                abroad.
               </p>
 
               <div className="flex flex-wrap gap-3 items-center">

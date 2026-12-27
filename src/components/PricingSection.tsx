@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Check, X, Zap } from "lucide-react";
+import { approxFcfa, STARTING_PRICE } from "@/data/pricing.mjs";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -9,13 +10,13 @@ const WHATSAPP = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20am%20inter
 
 interface PricingFeature { text: string; included: boolean; }
 interface Tier {
-  name: string; price: string; description: string;
+  name: string; price: string; usd: number; description: string;
   features: PricingFeature[]; featured: boolean; badge?: string;
 }
 
 const tiers: Tier[] = [
   {
-    name: "Basic", price: "$320",
+    name: "Basic", price: "$320", usd: 320,
     description: "Perfect for small businesses needing a clean online presence.",
     featured: false,
     features: [
@@ -30,7 +31,7 @@ const tiers: Tier[] = [
     ],
   },
   {
-    name: "Silver", price: "$440",
+    name: "Silver", price: "$440", usd: 440,
     description: "Great for growing businesses that need more pages and engagement.",
     featured: true, badge: "Most Popular",
     features: [
@@ -45,7 +46,7 @@ const tiers: Tier[] = [
     ],
   },
   {
-    name: "Gold", price: "$620",
+    name: "Gold", price: "$620", usd: 620,
     description: "For businesses ready to dominate local search and build a full brand.",
     featured: false,
     features: [
@@ -60,7 +61,7 @@ const tiers: Tier[] = [
     ],
   },
   {
-    name: "Diamond", price: "$885",
+    name: "Diamond", price: "$885", usd: 885,
     description: "The complete package, everything you need to lead your market online.",
     featured: false,
     features: [
@@ -99,7 +100,8 @@ const PricingSection = () => {
             Transparent <span className="text-gold">Pricing</span>
           </h2>
           <p className="text-muted-foreground font-body max-w-xl mx-auto">
-            We prioritise working within our clients' budget.
+            A simple business site starts from {STARTING_PRICE}. The packages below are
+            fixed-scope bundles, and anything outside them is quoted on scope.
           </p>
         </div>
 
@@ -116,6 +118,12 @@ const PricingSection = () => {
                 <div className="mb-3">
                   <span className={`font-display font-bold text-4xl ${tier.featured ? "text-white" : "text-navy"}`}>{tier.price}</span>
                   <span className={`text-sm ml-1 ${tier.featured ? "text-white/70" : "text-muted-foreground"}`}>one-time</span>
+                  {/* Priced in dollars, read in francs. Every other page on the
+                      site quotes FCFA, so a visitor comparing this page to the
+                      Buea page was converting in their head. */}
+                  <span className={`block font-body text-sm mt-1 ${tier.featured ? "text-white/70" : "text-muted-foreground"}`}>
+                    {approxFcfa(tier.usd)}
+                  </span>
                 </div>
                 <p className={`text-sm mb-5 ${tier.featured ? "text-white/85" : "text-muted-foreground"}`}>{tier.description}</p>
                 <div className={`h-px mb-5 ${tier.featured ? "bg-white/20" : "bg-border"}`} />

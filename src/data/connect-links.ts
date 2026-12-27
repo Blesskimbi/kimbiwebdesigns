@@ -4,6 +4,7 @@ import {
   Linkedin, MessageCircle, Users, type LucideIcon,
 } from "lucide-react";
 import { TikTokIcon, YoutubeIcon } from "@/components/icons/BrandIcons";
+import { SOCIAL_URLS } from "@/data/socials.mjs";
 
 /**
  * The /connect link-in-bio page, as data.
@@ -62,12 +63,12 @@ export const PROFILE = {
  * wraps onto a row by itself and looks like a mistake.
  */
 export const SOCIALS: { label: string; href: string; icon: ConnectIcon }[] = [
-  { label: "Instagram", href: "https://instagram.com/blesskimbi", icon: Instagram },
-  { label: "TikTok", href: "https://www.tiktok.com/@blesskimbi", icon: TikTokIcon },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/bless-kimbi-09413936a/", icon: Linkedin },
-  { label: "Facebook", href: "https://www.facebook.com/blesskimbi", icon: Facebook },
-  { label: "GitHub", href: "https://github.com/Blesskimbi", icon: Github },
-  { label: "YouTube", href: "https://www.youtube.com/@blesskimbi", icon: YoutubeIcon },
+  { label: "Instagram", href: SOCIAL_URLS.instagram, icon: Instagram },
+  { label: "TikTok", href: SOCIAL_URLS.tiktok, icon: TikTokIcon },
+  { label: "LinkedIn", href: SOCIAL_URLS.linkedin, icon: Linkedin },
+  { label: "Facebook", href: SOCIAL_URLS.facebook, icon: Facebook },
+  { label: "GitHub", href: SOCIAL_URLS.github, icon: Github },
+  { label: "YouTube", href: SOCIAL_URLS.youtube, icon: YoutubeIcon },
 ];
 
 const WHATSAPP_DM =
@@ -142,7 +143,7 @@ export const CONNECT_LINKS: ConnectLink[] = [
     title: "TikTok",
     description: "@blesskimbi — tech and builds",
     icon: TikTokIcon,
-    url: "https://www.tiktok.com/@blesskimbi",
+    url: SOCIAL_URLS.tiktok,
     active: true,
     order: 7,
   },
@@ -151,7 +152,7 @@ export const CONNECT_LINKS: ConnectLink[] = [
     title: "Instagram",
     description: "@blesskimbi — the day to day",
     icon: Instagram,
-    url: "https://instagram.com/blesskimbi",
+    url: SOCIAL_URLS.instagram,
     active: true,
     order: 8,
   },
@@ -160,7 +161,7 @@ export const CONNECT_LINKS: ConnectLink[] = [
     title: "LinkedIn",
     description: "Let's connect professionally",
     icon: Linkedin,
-    url: "https://www.linkedin.com/in/bless-kimbi-09413936a/",
+    url: SOCIAL_URLS.linkedin,
     active: true,
     order: 9,
   },
@@ -168,7 +169,7 @@ export const CONNECT_LINKS: ConnectLink[] = [
     id: "facebook",
     title: "Facebook",
     icon: Facebook,
-    url: "https://www.facebook.com/blesskimbi",
+    url: SOCIAL_URLS.facebook,
     active: true,
     order: 10,
   },
@@ -177,7 +178,7 @@ export const CONNECT_LINKS: ConnectLink[] = [
     title: "GitHub",
     description: "Code, experiments and open source",
     icon: Github,
-    url: "https://github.com/Blesskimbi",
+    url: SOCIAL_URLS.github,
     active: true,
     order: 11,
   },

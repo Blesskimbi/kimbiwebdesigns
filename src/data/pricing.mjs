@@ -22,6 +22,8 @@
  * here are the ones they must match.
  */
 
+import { CURRENCIES } from "./mentorship.mjs";
+
 /** Grouped with thin spaces the way the rest of the site writes figures. */
 const group = (n) => n.toLocaleString("en-US");
 
@@ -48,3 +50,19 @@ export const PRICE_LADDER_SENTENCE =
   `a simple business site starts from around ${fcfa(PRICES.simple)}, ` +
   `a fuller professional site with SEO from around ${fcfa(PRICES.professional)}, ` +
   `and e-commerce from around ${fcfa(PRICES.ecommerce)}`;
+
+/**
+ * The /services packages are priced in US dollars, which left a Cameroonian
+ * visitor converting in their head to compare them against the FCFA figures on
+ * every other page. This shows both.
+ *
+ * The rate is the one mentorship.mjs already uses — derived from the CFA
+ * franc's fixed peg to the euro, not a quote that goes stale — and the result
+ * is rounded to the nearest 10,000 so it reads as the approximation it is
+ * rather than implying a precision the conversion does not have.
+ */
+export const usdToFcfa = (usd) =>
+  Math.round((usd * CURRENCIES.XAF.rate) / 10_000) * 10_000;
+
+/** "≈ 190,000 FCFA" — the second line under a dollar price. */
+export const approxFcfa = (usd) => `≈ ${fcfa(usdToFcfa(usd))}`;

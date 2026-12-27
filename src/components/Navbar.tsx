@@ -2,14 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, Globe, TrendingUp, Share2, Smartphone, Layers, ShoppingCart, ArrowUpRight, Phone, Instagram, Linkedin } from "lucide-react";
 import { TikTokIcon, YoutubeIcon } from "@/components/icons/BrandIcons";
+import { SOCIAL_URLS } from "@/data/socials.mjs";
 
 type NavLink = { label: string; href: string; isPage: boolean };
 
 const socialLinks = [
-  { label: "Instagram", href: "https://instagram.com/blesskimbi", icon: Instagram },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/bless-kimbi-09413936a/", icon: Linkedin },
-  { label: "TikTok", href: "https://www.tiktok.com/@blesskimbi", icon: TikTokIcon },
-  { label: "YouTube", href: "https://www.youtube.com/@blesskimbi", icon: YoutubeIcon },
+  { label: "Instagram", href: SOCIAL_URLS.instagram, icon: Instagram },
+  { label: "LinkedIn", href: SOCIAL_URLS.linkedin, icon: Linkedin },
+  { label: "TikTok", href: SOCIAL_URLS.tiktok, icon: TikTokIcon },
+  { label: "YouTube", href: SOCIAL_URLS.youtube, icon: YoutubeIcon },
 ];
 
 const navLinks: NavLink[] = [

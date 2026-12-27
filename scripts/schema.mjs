@@ -21,6 +21,7 @@ import {
   uiUxFaqs,
 } from "../src/data/seo-faqs.mjs";
 import { cities, cityPath } from "../src/data/cities.mjs";
+import { SAME_AS } from "../src/data/socials.mjs";
 import { plans as mentorshipPlans } from "../src/data/mentorship.mjs";
 
 const BASE = "https://blesskimbi.com";
@@ -163,11 +164,11 @@ export const STATIC_SCHEMAS = {
       name: "About Bless Kimbi",
       url: `${BASE}/about/`,
       description:
-        "The process, skills and experience behind Bless Kimbi, web designer and developer based in Buea, Cameroon.",
+        "The process, skills and experience behind Bless Kimbi, full-stack developer and web designer based in Buea, Cameroon.",
       inLanguage: "en",
       mainEntity: {
         ...provider,
-        jobTitle: "Web Designer & Developer",
+        jobTitle: ["Full-Stack Developer", "Mobile App Developer", "Web Designer"],
         address: {
           "@type": "PostalAddress",
           addressLocality: "Buea",
@@ -195,19 +196,12 @@ export const STATIC_SCHEMAS = {
       inLanguage: "en",
       mainEntity: {
         ...provider,
-        jobTitle: "Software Developer",
+        jobTitle: ["Full-Stack Developer", "Mobile App Developer", "Web Designer", "Tech Content Creator"],
         image: `${BASE}/blesskimbi.png`,
         description:
           "Building digital experiences, exploring technology and sharing my journey along the way.",
         worksFor: { "@id": BUSINESS_ID },
-        sameAs: [
-          "https://instagram.com/blesskimbi",
-          "https://www.tiktok.com/@blesskimbi",
-          "https://www.linkedin.com/in/bless-kimbi-09413936a/",
-          "https://www.facebook.com/blesskimbi",
-          "https://github.com/Blesskimbi",
-          "https://www.youtube.com/@blesskimbi",
-        ],
+        sameAs: SAME_AS,
       },
     },
   ],
@@ -406,10 +400,10 @@ export function blogSchemas({ path, title, description, image, imageSize, date, 
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     author: {
       ...provider,
-      sameAs: [
-        "https://instagram.com/blesskimbi",
-        "https://www.linkedin.com/in/bless-kimbi-09413936a/",
-      ],
+      // The full set, not the two it used to name. A post's author is the
+      // same entity as the homepage's Person, so the profiles it points at
+      // should not be a subset that disagrees with the other blocks.
+      sameAs: SAME_AS,
     },
     publisher: {
       "@type": "Organization",
