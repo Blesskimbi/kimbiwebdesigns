@@ -7,6 +7,8 @@ import ScrollToTop from "@/components/ScrollToTop";
 import LenisSmoothScroll from "@/components/LenisSmoothScroll";
 import NotFound from "./NotFound";
 import { cities, cityBySlug, cityPath } from "@/data/cities.mjs";
+import RelatedReading from "@/components/RelatedReading";
+import { CITY_READING } from "@/data/related-reading.mjs";
 
 /**
  * One component behind every /web-designer-in-<city>/ page.
@@ -202,6 +204,13 @@ const CityPage = ({ slug }: { slug: string }) => {
               ))}
             </div>
           </section>
+
+          {/* ── Related reading ──────────────────────────────────────────────
+              Before this, no city page linked to a single blog post. The three
+              questions a local business actually asks are what it costs, how to
+              be found locally, and why the site feels slow on a phone — so
+              every location page carries those three. */}
+          <RelatedReading items={CITY_READING} />
 
           {/* ── Other cities: keeps these pages linked to each other ─────── */}
           <section className="max-w-3xl mx-auto px-6">

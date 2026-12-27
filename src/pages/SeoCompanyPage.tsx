@@ -5,6 +5,8 @@ import Footer from "@/components/ContactSection";
 import FloatingChat from "@/components/FloatingChat";
 import ScrollToTop from "@/components/ScrollToTop";
 import LenisSmoothScroll from "@/components/LenisSmoothScroll";
+import RelatedReading from "@/components/RelatedReading";
+import { RELATED_READING } from "@/data/related-reading.mjs";
 import { seoCompanyFaqs as faqs } from "@/data/seo-faqs.mjs";
 
 const services = [
@@ -278,6 +280,12 @@ const SeoCompanyPage = () => (
             <ChevronRight size={18} />
           </a>
         </section>
+
+
+        {/* Contextual links into the blog. Every service page linked to
+            /blog/ and no further, which left most posts reachable only
+            from the listing. See src/data/related-reading.mjs. */}
+        <RelatedReading items={RELATED_READING["/seo-company-in-cameroon/"]} />
 
       </main>
       <FloatingChat />

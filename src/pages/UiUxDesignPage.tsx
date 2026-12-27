@@ -5,6 +5,8 @@ import Footer from "@/components/ContactSection";
 import FloatingChat from "@/components/FloatingChat";
 import ScrollToTop from "@/components/ScrollToTop";
 import LenisSmoothScroll from "@/components/LenisSmoothScroll";
+import RelatedReading from "@/components/RelatedReading";
+import { RELATED_READING } from "@/data/related-reading.mjs";
 import { uiUxFaqs as faqs } from "@/data/seo-faqs.mjs";
 
 const WHATSAPP = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20am%20interested%20in%20your%20UI%2FAUX%20Design%20service.%20Can%20we%20discuss%3F";
@@ -375,6 +377,12 @@ const UiUxDesignPage = () => (
             <a href="/ecommerce-website-design-in-cameroon/" className="hover:text-primary transition-colors underline underline-offset-4">E-commerce Solutions</a>
           </div>
         </section>
+
+
+        {/* Contextual links into the blog. Every service page linked to
+            /blog/ and no further, which left most posts reachable only
+            from the listing. See src/data/related-reading.mjs. */}
+        <RelatedReading items={RELATED_READING["/ui-ux-design/"]} />
 
       </main>
       <FloatingChat />

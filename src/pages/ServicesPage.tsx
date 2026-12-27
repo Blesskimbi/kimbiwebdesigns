@@ -3,6 +3,8 @@ import Navbar from "@/components/Navbar";
 import ServicesSection from "@/components/ServicesSection";
 import CaseStudiesSection from "@/components/CaseStudiesSection";
 import PricingSection from "@/components/PricingSection";
+import RelatedReading from "@/components/RelatedReading";
+import { RELATED_READING } from "@/data/related-reading.mjs";
 import ContactSection from "@/components/ContactSection";
 import FloatingChat from "@/components/FloatingChat";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -43,6 +45,10 @@ const ServicesPage = () => (
                 <ServicesSection />
                 <CaseStudiesSection />
                 <PricingSection />
+                {/* Contextual links into the blog. See
+                    src/data/related-reading.mjs — before this, no service page
+                    linked to a single post. */}
+                <RelatedReading items={RELATED_READING["/services/"]} />
                 <ContactSection />
             </div>
             <FloatingChat />

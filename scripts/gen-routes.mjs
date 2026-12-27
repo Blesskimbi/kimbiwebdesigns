@@ -19,6 +19,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { STATIC_SCHEMAS, blogSchemas, projectSchemas } from "./schema.mjs";
 import { cities, cityPath } from "../src/data/cities.mjs";
+import { ALL_READING_SLUGS } from "../src/data/related-reading.mjs";
 import { AD_CLIENT } from "../src/data/adsense.mjs";
 import matter from "gray-matter";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "fs";
@@ -461,6 +462,21 @@ if (projectPaths.size > 0) {
       if (!projectPaths.has(`/projects/${slug}/`)) {
         issues.push(`${cityPath(city.slug)} — links to /projects/${slug}/, which is not a published project`);
       }
+    }
+  }
+}
+
+// Same guard for the "Related reading" links the service and location pages
+// carry. These point at posts by slug from src/data/related-reading.mjs, and
+// unpublishing a post — which is how a merged post is retired — would
+// otherwise leave the links behind on six service pages at once.
+const blogPaths = new Set(
+  routes.filter((r) => r.path.startsWith("/blog/") && r.path !== "/blog/").map((r) => r.path),
+);
+if (blogPaths.size > 0) {
+  for (const slug of ALL_READING_SLUGS) {
+    if (!blogPaths.has(`/blog/${slug}/`)) {
+      issues.push(`related-reading.mjs — links to /blog/${slug}/, which is not a published post`);
     }
   }
 }

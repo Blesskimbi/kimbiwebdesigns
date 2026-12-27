@@ -5,6 +5,8 @@ import Footer from "@/components/ContactSection";
 import FloatingChat from "@/components/FloatingChat";
 import ScrollToTop from "@/components/ScrollToTop";
 import LenisSmoothScroll from "@/components/LenisSmoothScroll";
+import RelatedReading from "@/components/RelatedReading";
+import { RELATED_READING } from "@/data/related-reading.mjs";
 import { mobileAppFaqs as faqs } from "@/data/seo-faqs.mjs";
 import { approxFcfa } from "@/data/pricing.mjs";
 
@@ -438,6 +440,12 @@ const MobileAppPage = () => (
             <a href="/ecommerce-website-design-in-cameroon/" className="hover:text-primary transition-colors underline underline-offset-4">E-commerce Solutions</a>
           </div>
         </section>
+
+
+        {/* Contextual links into the blog. Every service page linked to
+            /blog/ and no further, which left most posts reachable only
+            from the listing. See src/data/related-reading.mjs. */}
+        <RelatedReading items={RELATED_READING["/mobile-app-development/"]} />
 
       </main>
       <FloatingChat />
