@@ -49,6 +49,10 @@ const STATIC_ROUTES = [
   { url: "/mobile-app-development/",                changefreq: "monthly", priority: 0.8 },
   { url: "/ui-ux-design/",                          changefreq: "monthly", priority: 0.8 },
 
+  // The content-creation page. Priority 0.6 rather than 0.8: it is the
+  // secondary identity, and the developer pages should be crawled first.
+  { url: "/tech-content-creator-cameroon/",          changefreq: "monthly", priority: 0.6 },
+
   // Legal pages. Low priority and rarely changed, but they must be indexable:
   // AdSense checks that the privacy policy is reachable and crawlable.
   { url: "/privacy-policy/",                        changefreq: "yearly",  priority: 0.3 },

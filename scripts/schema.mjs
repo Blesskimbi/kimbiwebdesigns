@@ -22,6 +22,7 @@ import {
 } from "../src/data/seo-faqs.mjs";
 import { cities, cityPath } from "../src/data/cities.mjs";
 import { SAME_AS } from "../src/data/socials.mjs";
+import { AUDIENCE, TOPICS } from "../src/data/creator.mjs";
 import { plans as mentorshipPlans } from "../src/data/mentorship.mjs";
 
 const BASE = "https://blesskimbi.com";
@@ -360,11 +361,48 @@ export const STATIC_SCHEMAS = {
     faqPage(mobileAppFaqs),
     service({
       serviceType: "Mobile App Development",
-      name: "Mobile App Development",
+      name: "Mobile App Development in Cameroon",
       path: "/mobile-app-development/",
       description:
-        "Cross-platform mobile app development with React Native for iOS and Android. UI/UX design, backend integration, and App Store publishing.",
+        "Mobile app development in Cameroon: iOS and Android apps built with React Native or Flutter, with MTN Mobile Money and Orange Money payments, UI/UX design, backend integration and App Store publishing.",
     }),
+  ],
+
+  /**
+   * The content-creation page.
+   *
+   * A second ProfilePage would fight /connect/'s, so this is a WebPage whose
+   * mainEntity points at the same Person by @id and adds only what is true
+   * here: the creator job title and the audience figures. The follower counts
+   * come from src/data/creator.mjs, so the markup and the visible table cannot
+   * disagree — which matters more than usual, because a number a reader can
+   * check against a live profile is the easiest kind of claim to get wrong.
+   */
+  "/tech-content-creator-cameroon/": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: "Tech Content Creator in Cameroon",
+      url: `${BASE}/tech-content-creator-cameroon/`,
+      description:
+        "Bless Kimbi makes short tech videos from Buea, Cameroon, about web and mobile development, developer tools and getting started in tech.",
+      inLanguage: "en",
+      mainEntity: {
+        ...provider,
+        jobTitle: "Tech Content Creator",
+        worksFor: { "@id": BUSINESS_ID },
+        sameAs: SAME_AS,
+        knowsAbout: TOPICS.map((t) => t.title),
+        interactionStatistic: AUDIENCE.map(({ platform, followers }) => ({
+          "@type": "InteractionCounter",
+          interactionType: "https://schema.org/FollowAction",
+          name: platform,
+          // "about 13,000" is the honest form for a public page, but
+          // InteractionCounter wants a number, so the digits are pulled out.
+          userInteractionCount: Number(followers.replace(/[^0-9]/g, "")),
+        })),
+      },
+    },
   ],
 
   "/ui-ux-design/": [

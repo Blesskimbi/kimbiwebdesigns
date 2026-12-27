@@ -12,6 +12,9 @@ const companyLinks = [
   { label: "About", href: "/about/" },
   { label: "Portfolio", href: "/projects/" },
   { label: "Blog", href: "/blog/" },
+  // Under Company rather than Services: content creation is who he also is,
+  // not something a client buys from the services list.
+  { label: "Tech Content Creator", href: "/tech-content-creator-cameroon/" },
 ];
 
 const communityLinks = [

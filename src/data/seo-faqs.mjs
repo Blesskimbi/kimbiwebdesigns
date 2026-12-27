@@ -92,15 +92,23 @@ export const mobileAppFaqs = [
   },
   {
     q: "How long does it take to build an app?",
-    a: "A basic app with 4 to 5 screens typically takes 4 to 6 weeks. A standard app with custom design and integrations takes 8 to 12 weeks. Complex or enterprise apps are scoped individually. We provide a detailed timeline at the start of every project.",
+    a: "A basic app with 4 to 5 screens typically takes 4 to 6 weeks. A standard app with custom design and integrations takes 8 to 12 weeks. Complex or enterprise apps are scoped individually. You get a detailed timeline at the start of every project.",
   },
   {
     q: "Do you handle App Store submission?",
-    a: "Yes. App Store publishing is included in Standard and Custom packages. We prepare all required assets, including screenshots, app description, keywords and privacy policy links, and manage the review process with both Apple and Google on your behalf.",
+    a: "Yes. App Store publishing is included in the Standard and Custom packages. I prepare all the required assets, including screenshots, app description, keywords and privacy policy links, and manage the review process with both Apple and Google on your behalf.",
   },
   {
     q: "Can you add features after launch?",
-    a: "Absolutely. Post-launch updates are a normal part of app development. We offer ongoing support and maintenance packages that cover bug fixes, OS compatibility updates, and new feature development as your user base and requirements grow.",
+    a: "Yes. Post-launch updates are a normal part of app development, not a sign something went wrong. Ongoing support and maintenance packages cover bug fixes, OS compatibility updates and new features as your user base and requirements grow.",
+  },
+  {
+    q: "Do you build with Flutter or React Native?",
+    a: "Both, and the choice is per project rather than a house rule. React Native suits apps that share logic with a web product or lean on the JavaScript ecosystem. Flutter tends to win where the interface is heavily custom or animation-rich, and it holds its performance well on cheaper Android hardware. Tell me what the app has to do and I will tell you which one I would pick and why.",
+  },
+  {
+    q: "Can the app take MTN Mobile Money and Orange Money?",
+    a: "Yes, and for an app serving Cameroonian users I would treat that as the default rather than an add-on. Card and PayPal checkout can sit alongside it for users paying from abroad. Building card-first and bolting Mobile Money on afterwards is the expensive way round.",
   },
   {
     q: "Do I own the source code?",

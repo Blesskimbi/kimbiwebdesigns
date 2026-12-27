@@ -6,6 +6,7 @@ import FloatingChat from "@/components/FloatingChat";
 import ScrollToTop from "@/components/ScrollToTop";
 import LenisSmoothScroll from "@/components/LenisSmoothScroll";
 import { mobileAppFaqs as faqs } from "@/data/seo-faqs.mjs";
+import { approxFcfa } from "@/data/pricing.mjs";
 
 const WHATSAPP = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20am%20interested%20in%20Mobile%20App%20Development.%20Can%20we%20discuss%3F";
 
@@ -16,13 +17,13 @@ const WHATSAPP_CUSTOM   = "https://wa.me/237670270529?text=Hi%20Bless%2C%20I%20a
 const services = [
   {
     icon: Monitor,
-    title: "Cross-Platform Development (React Native)",
-    desc: "One codebase, two platforms. We build apps with React Native so your product ships on both iOS and Android simultaneously, saving time and budget without sacrificing quality.",
+    title: "Cross-Platform Development (React Native or Flutter)",
+    desc: "One codebase, two platforms. I build with React Native or Flutter so your product ships on iOS and Android at the same time, which costs far less than two separate native apps. Which of the two I reach for depends on your project, and I will tell you why.",
   },
   {
     icon: Tablet,
     title: "iOS App Development",
-    desc: "Native-feeling iOS applications built for iPhone and iPad. We follow Apple's Human Interface Guidelines to deliver polished experiences that pass App Store review the first time.",
+    desc: "Native-feeling iOS applications built for iPhone and iPad, following Apple's Human Interface Guidelines so the app reads as an iOS app rather than a port.",
   },
   {
     icon: Smartphone,
@@ -32,24 +33,24 @@ const services = [
   {
     icon: Palette,
     title: "App UI/UX Design",
-    desc: "Great apps start with great design. We create intuitive, beautiful interfaces in Figma before a single line of code is written, so the build phase is fast and focused.",
+    desc: "Great apps start with great design. I design the interface in Figma before a line of code is written, so the build phase is fast and you know what you are getting.",
   },
   {
     icon: Server,
     title: "API & Backend Integration",
-    desc: "We connect your app to the backend systems, third-party APIs, and databases it needs, from authentication and payments to real-time data and push notifications.",
+    desc: "I connect your app to the backend, third-party APIs and databases it needs — authentication, payments including MTN MoMo and Orange Money, real-time data and push notifications.",
   },
   {
     icon: Upload,
     title: "App Store Publishing",
-    desc: "We handle the full submission process for both the Apple App Store and Google Play Store, including screenshots, metadata, compliance review, and launch coordination.",
+    desc: "I handle the full submission for both the Apple App Store and Google Play, including screenshots, metadata, compliance review and launch coordination.",
   },
 ];
 
 const reasons = [
   {
     title: "One codebase, two platforms, saving time and budget",
-    desc: "React Native lets us build once and deploy to both iOS and Android. That means roughly half the development time and cost compared to building two separate native apps.",
+    desc: "React Native and Flutter both let one codebase deploy to iOS and Android. That is roughly half the development time and cost of building two separate native apps.",
   },
   {
     title: "Native-feeling performance",
@@ -57,11 +58,11 @@ const reasons = [
   },
   {
     title: "Full-stack capability (frontend + backend)",
-    desc: "We handle everything from the UI you see on screen to the server and database running behind it. No coordination overhead between separate frontend and backend teams.",
+    desc: "I am a full-stack developer, so the screen you see and the server behind it are built by the same person. Nothing gets lost between a frontend team and a backend team, because there is not one of each.",
   },
   {
     title: "Post-launch support and updates",
-    desc: "The work doesn't end at launch. We offer ongoing support packages to handle bug fixes, OS updates, new features, and App Store re-submissions as your product evolves.",
+    desc: "The work does not end at launch. Ongoing support packages cover bug fixes, OS updates, new features and store re-submissions as your product changes.",
   },
 ];
 
@@ -69,6 +70,7 @@ const pricingTiers = [
   {
     name: "Basic App",
     price: "$800",
+    usd: 800,
     period: "one-time",
     description: "For startups and small businesses needing a simple, functional app.",
     featured: false,
@@ -87,6 +89,7 @@ const pricingTiers = [
   {
     name: "Standard App",
     price: "$1,500",
+    usd: 1500,
     period: "one-time",
     description: "For businesses ready to ship a full-featured, polished product.",
     featured: true,
@@ -105,6 +108,7 @@ const pricingTiers = [
   {
     name: "Custom App",
     price: "Custom Quote",
+    usd: undefined,
     period: "",
     description: "For complex products with custom backend, advanced features, or enterprise needs.",
     featured: false,
@@ -124,26 +128,45 @@ const pricingTiers = [
 
 
 
+const cameroonRealities = [
+  {
+    title: "Mobile Money, not just cards",
+    desc: "If your app takes payment, MTN Mobile Money and Orange Money are the default here and cards are the exception. Building card-first and adding MoMo later is the expensive way round.",
+  },
+  {
+    title: "Android first, and older Android",
+    desc: "Most of your users are on mid-range Android phones, not the newest iPhone. I test on devices like the ones your customers actually hold, because that is where performance problems show up.",
+  },
+  {
+    title: "Download size and data cost are real barriers",
+    desc: "An app has to be downloaded, then updated, on paid data and a phone that may already be full. Keeping the build small is not housekeeping here, it is whether people install it at all.",
+  },
+  {
+    title: "It has to survive a bad connection",
+    desc: "Signal drops indoors, in crowds and in traffic, which is exactly where people use their phones. Anything important works offline and syncs when the connection returns, rather than showing an error.",
+  },
+];
+
 const MobileAppPage = () => (
   <LenisSmoothScroll>
     <Helmet>
-      <title>Mobile App Development Services | Bless Kimbi</title>
+      <title>Mobile App Developer in Cameroon | Bless Kimbi</title>
       <meta
         name="description"
-        content="Professional mobile app development with React Native. iOS and Android apps built by Bless Kimbi. Cross-platform, fast, and ready for App Store launch."
+        content="Mobile app developer in Cameroon building iOS and Android apps with React Native and Flutter. Mobile Money payments, Android-first, built to launch."
       />
       <link rel="canonical" href="https://blesskimbi.com/mobile-app-development/" />
       <meta name="robots" content="index, follow" />
-      <meta property="og:title" content="Mobile App Development Services | Bless Kimbi" />
-      <meta property="og:description" content="Cross-platform iOS and Android app development with React Native. Full-stack capability, App Store publishing, and post-launch support." />
+      <meta property="og:title" content="Mobile App Developer in Cameroon | Bless Kimbi" />
+      <meta property="og:description" content="Mobile app developer in Cameroon. iOS and Android apps with React Native and Flutter, Mobile Money payments, App Store publishing and post-launch support." />
       <meta property="og:url" content="https://blesskimbi.com/mobile-app-development/" />
       <meta property="og:type" content="website" />
       <meta property="og:image" content="https://blesskimbi.com/og-image.png" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Mobile App Development Services | Bless Kimbi" />
-      <meta name="twitter:description" content="iOS and Android app development with React Native. Fast, native-feeling apps built to launch." />
+      <meta name="twitter:title" content="Mobile App Developer in Cameroon | Bless Kimbi" />
+      <meta name="twitter:description" content="iOS and Android apps built in Cameroon with React Native and Flutter. Mobile Money ready, built to launch." />
       <meta name="twitter:image" content="https://blesskimbi.com/og-image.png" />
     </Helmet>
 
@@ -157,12 +180,13 @@ const MobileAppPage = () => (
             App Development Services
           </span>
           <h1 className="heading-serif text-3xl sm:text-5xl md:text-6xl mb-5">
-            Mobile App{" "}
-            <span className="text-gradient-primary">Development</span>
+            Mobile App Developer{" "}
+            <span className="text-gradient-primary">in Cameroon</span>
           </h1>
           <p className="text-muted-foreground font-body text-base md:text-xl max-w-2xl mx-auto leading-relaxed mb-8">
-            We build cross-platform iOS and Android apps with React Native, delivering native-feeling
-            performance, a single codebase, and full-stack delivery from design to App Store launch.
+            I build iOS and Android apps from Buea, Cameroon — one codebase with React Native or
+            Flutter, Mobile Money built in where you need it, and everything from the design to the
+            store listing handled in one place.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
@@ -183,14 +207,14 @@ const MobileAppPage = () => (
           </div>
         </section>
 
-        {/* ── What We Offer ─────────────────────────────────────────────────── */}
+        {/* ── What I Offer ──────────────────────────────────────────────────── */}
         <section className="max-w-6xl mx-auto px-6 mb-24">
           <div className="text-center mb-14">
             <span className="text-primary font-body text-sm tracking-widest uppercase mb-4 block">
-              What We Offer
+              What I Offer
             </span>
             <h2 className="heading-serif text-3xl md:text-5xl mb-4">
-              Our Mobile App Services
+              Mobile App Services
             </h2>
             <p className="text-muted-foreground font-body max-w-xl mx-auto text-base leading-relaxed">
               End-to-end mobile app development, from initial concept and UI design through to
@@ -213,17 +237,47 @@ const MobileAppPage = () => (
           </div>
         </section>
 
-        {/* ── Why Us ────────────────────────────────────────────────────────── */}
+        {/* ── Built for Cameroon ────────────────────────────────────────────
+            The page used to read as though it had been written for any market
+            anywhere: React Native, App Store, push notifications, and nothing
+            about the country named in the search it is trying to rank for.
+            These four points are the ones that actually change how an app gets
+            built here, and they are the reason to hire someone who works here. */}
         <section className="max-w-5xl mx-auto px-6 mb-24">
           <div className="text-center mb-14">
             <span className="text-primary font-body text-sm tracking-widest uppercase mb-4 block">
-              Why Us
+              Built for this market
             </span>
             <h2 className="heading-serif text-3xl md:text-5xl mb-4">
-              Why Choose Our App Development?
+              What building an app in Cameroon actually involves
+            </h2>
+            <p className="text-muted-foreground font-body max-w-2xl mx-auto text-base leading-relaxed">
+              An app built for a European launch and an app built for Cameroonian users are not the
+              same product. These are the four things that change.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-6">
+            {cameroonRealities.map(({ title, desc }) => (
+              <div key={title} className="internal-card h-full">
+                <h3 className="font-display font-bold text-navy text-lg mb-3">{title}</h3>
+                <p className="text-muted-foreground font-body text-sm leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Why me ───────────────────────────────────────────────────────── */}
+        <section className="max-w-5xl mx-auto px-6 mb-24">
+          <div className="text-center mb-14">
+            <span className="text-primary font-body text-sm tracking-widest uppercase mb-4 block">
+              Why Me
+            </span>
+            <h2 className="heading-serif text-3xl md:text-5xl mb-4">
+              Why Work With Me on Your App
             </h2>
             <p className="text-muted-foreground font-body max-w-xl mx-auto">
-              Building a mobile app is a significant investment. Here's why clients trust us to get it right.
+              Building a mobile app is a significant investment. Here is what you get from working
+              with one developer who covers the whole thing.
             </p>
           </div>
           <div className="space-y-5">
@@ -274,6 +328,14 @@ const MobileAppPage = () => (
                     </span>
                     {tier.period && (
                       <span className={`text-sm ml-1 ${tier.featured ? "text-white/70" : "text-muted-foreground font-body"}`}>{tier.period}</span>
+                    )}
+                    {/* Priced in dollars, read in francs — the rest of the site
+                        quotes FCFA, so a Cameroonian visitor was converting in
+                        their head to compare. */}
+                    {tier.usd !== undefined && (
+                      <span className={`block font-body text-sm mt-1 ${tier.featured ? "text-white/70" : "text-muted-foreground"}`}>
+                        {approxFcfa(tier.usd)}
+                      </span>
                     )}
                   </div>
                   <p className={`text-sm leading-relaxed mb-6 font-body ${tier.featured ? "text-white/85" : "text-muted-foreground"}`}>{tier.description}</p>

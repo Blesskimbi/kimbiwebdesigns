@@ -33,6 +33,7 @@ const SocialMediaPage            = lazy(() => import("./pages/SocialMediaPage.ts
 const MobileAppPage              = lazy(() => import("./pages/MobileAppPage.tsx"));
 const UiUxDesignPage             = lazy(() => import("./pages/UiUxDesignPage.tsx"));
 const CityPage                   = lazy(() => import("./pages/CityPage.tsx"));
+const TechContentCreatorPage     = lazy(() => import("./pages/TechContentCreatorPage.tsx"));
 const PrivacyPolicyPage          = lazy(() => import("./pages/PrivacyPolicyPage.tsx"));
 const TermsPage                  = lazy(() => import("./pages/TermsPage.tsx"));
 const DisclaimerPage             = lazy(() => import("./pages/DisclaimerPage.tsx"));
@@ -69,6 +70,9 @@ const App = () => (
             <Route path="/social-media-management" element={<SocialMediaPage />} />
             <Route path="/mobile-app-development" element={<MobileAppPage />} />
             <Route path="/ui-ux-design" element={<UiUxDesignPage />} />
+            {/* The content-creation identity, kept off the homepage so it does
+                not compete with the developer keywords the site targets. */}
+            <Route path="/tech-content-creator-cameroon" element={<TechContentCreatorPage />} />
             {/* Legal. Required for AdSense approval, and linked from the
                 footer on every page so they are one click from anywhere. */}
             <Route path="/privacy-policy"   element={<PrivacyPolicyPage />} />

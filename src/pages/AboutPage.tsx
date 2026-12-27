@@ -46,6 +46,33 @@ const AboutPage = () => (
         <SkillsSection />
         <ExperienceSection />
 
+        {/* ── The other half of the work ───────────────────────────────────
+            The content creation is deliberately not on the homepage, where it
+            would compete with the developer keywords the site is pointed at.
+            The audit's instruction was to link it from About and the footer,
+            which is also where someone reading about him would look for it. */}
+        <section className="section-white border-t border-border">
+          <div className="max-w-4xl mx-auto px-6">
+            <div className="internal-card">
+              <span className="section-label">Beyond client work</span>
+              <h2 className="heading-serif text-2xl md:text-3xl mb-4">
+                I also make <span className="text-primary">tech content</span>
+              </h2>
+              <p className="text-muted-foreground font-body leading-relaxed mb-6 max-w-2xl">
+                Alongside the client work I make short videos about technology and about building
+                software, mostly on TikTok. It is how most of the people I end up working with
+                found me in the first place.
+              </p>
+              <Link
+                to="/tech-content-creator-cameroon/"
+                className="btn-outline-navy inline-flex items-center gap-2"
+              >
+                See the content side <ArrowUpRight size={18} />
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <section className="section-cta border-t border-border">
           <div className="max-w-4xl mx-auto text-center px-6">
             <div className="marsha-card p-8 md:p-12">

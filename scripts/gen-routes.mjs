@@ -119,6 +119,7 @@ const CRUMB_LABELS = {
   "ecommerce-website-design-in-cameroon": "E-commerce Website Design in Cameroon",
   "social-media-management": "Social Media Management",
   "mobile-app-development": "Mobile App Development",
+  "tech-content-creator-cameroon": "Tech Content Creator in Cameroon",
   "ui-ux-design": "UI/UX Design",
   "terms-of-service": "Terms of Service",
 };
