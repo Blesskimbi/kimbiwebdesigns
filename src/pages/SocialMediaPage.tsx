@@ -19,7 +19,7 @@ const services = [
   {
     icon: PenTool,
     title: "Content Strategy & Planning",
-    desc: "We build a clear content calendar aligned with your brand goals, deciding what to post, when to post, and why each piece matters for your audience.",
+    desc: "I build a clear content calendar aligned with your brand goals, deciding what to post, when to post, and why each piece matters for your audience.",
   },
   {
     icon: Share2,
@@ -29,17 +29,17 @@ const services = [
   {
     icon: Calendar,
     title: "Scheduling & Publishing",
-    desc: "We handle the posting, at the right time, on the right platform, every week. No more missed days or inconsistent schedules holding back your growth.",
+    desc: "I handle the posting, at the right time, on the right platform, every week. No more missed days or inconsistent schedules holding back your growth.",
   },
   {
     icon: Users,
     title: "Community Management",
-    desc: "We respond to comments, DMs, and mentions to keep your audience engaged. Building real relationships with your followers is how organic growth happens.",
+    desc: "I respond to comments, DMs, and mentions to keep your audience engaged. Building real relationships with your followers is how organic growth happens.",
   },
   {
     icon: BarChart2,
     title: "Analytics & Reporting",
-    desc: "Monthly reports showing reach, engagement, follower growth, and what's working. Data guides every decision we make for your accounts.",
+    desc: "Monthly reports showing reach, engagement, follower growth, and what's working. Data guides every decision I make for your accounts.",
   },
   {
     icon: Megaphone,
@@ -51,19 +51,19 @@ const services = [
 const reasons = [
   {
     title: "Consistent brand voice",
-    desc: "Every caption, comment, and graphic reflects your brand personality. We develop a style guide for your accounts so nothing ever feels off-brand.",
+    desc: "Every caption, comment, and graphic reflects your brand personality. I develop a style guide for your accounts so nothing ever feels off-brand.",
   },
   {
     title: "Platform-specific strategies",
-    desc: "What works on LinkedIn doesn't work on TikTok. We craft tailored strategies for each platform rather than copy-pasting the same content everywhere.",
+    desc: "What works on LinkedIn doesn't work on TikTok. I craft tailored strategies for each platform rather than copy-pasting the same content everywhere.",
   },
   {
     title: "Creative visuals that stop the scroll",
-    desc: "Design is half the battle on social media. We produce high-quality visuals built for the fast-moving feeds your audience is scrolling through every day.",
+    desc: "Design is half the battle on social media. I produce high-quality visuals built for the fast-moving feeds your audience is scrolling through every day.",
   },
   {
     title: "Data-driven growth",
-    desc: "We track performance metrics every month and adjust the strategy based on what the numbers tell us, not guesswork.",
+    desc: "I track performance metrics every month and adjust the strategy based on what the numbers tell me, not guesswork.",
   },
 ];
 
@@ -163,7 +163,7 @@ const SocialMediaPage = () => (
             <span className="text-gradient-primary">Management Services</span>
           </h1>
           <p className="text-muted-foreground font-body text-base md:text-xl max-w-2xl mx-auto leading-relaxed mb-8">
-            We build and manage your brand's presence across every major platform, with
+            I build and manage your brand's presence across every major platform, with
             consistent content, engaging visuals, and data-backed strategies that turn
             followers into loyal customers.
           </p>
@@ -186,14 +186,14 @@ const SocialMediaPage = () => (
           </div>
         </section>
 
-        {/* ── What We Offer ─────────────────────────────────────────────────── */}
+        {/* ── What I Offer ─────────────────────────────────────────────────── */}
         <section className="max-w-6xl mx-auto px-6 mb-24">
           <div className="text-center mb-14">
             <span className="text-primary font-body text-sm tracking-widest uppercase mb-4 block">
-              What We Offer
+              What I Offer
             </span>
             <h2 className="heading-serif text-3xl md:text-5xl mb-4">
-              Our Social Media Services
+              My Social Media Services
             </h2>
             <p className="text-muted-foreground font-body max-w-xl mx-auto text-base leading-relaxed">
               Everything your brand needs to show up consistently and grow on social media, from strategy to execution.
@@ -215,17 +215,17 @@ const SocialMediaPage = () => (
           </div>
         </section>
 
-        {/* ── Why Us ────────────────────────────────────────────────────────── */}
+        {/* ── Why Me ────────────────────────────────────────────────────────── */}
         <section className="max-w-5xl mx-auto px-6 mb-24">
           <div className="text-center mb-14">
             <span className="text-primary font-body text-sm tracking-widest uppercase mb-4 block">
-              Why Us
+              Why Me
             </span>
             <h2 className="heading-serif text-3xl md:text-5xl mb-4">
-              Why Choose Our Social Media Management?
+              Why Choose My Social Media Management?
             </h2>
             <p className="text-muted-foreground font-body max-w-xl mx-auto">
-              Social media only works when it's consistent, creative, and strategic. Here's how we deliver all three.
+              Social media only works when it's consistent, creative, and strategic. Here's how I deliver all three.
             </p>
           </div>
           <div className="space-y-5">
@@ -252,7 +252,9 @@ const SocialMediaPage = () => (
               Transparent <span className="text-gold">Pricing</span>
             </h2>
             <p className="text-muted-foreground font-body max-w-xl mx-auto">
-              Flexible monthly plans for every stage of your business. All prices are placeholders. Contact us for your exact quote.
+              Flexible monthly plans for every stage of your business. These are starting rates;
+              the final figure depends on how many platforms and how much content, and you get an
+              itemised quote before anything begins.
             </p>
           </div>
           <div className="grid sm:grid-cols-3 gap-6 items-stretch">
@@ -347,7 +349,7 @@ const SocialMediaPage = () => (
           </h2>
           <p className="text-muted-foreground font-body mb-8 leading-relaxed">
             Let's build a social media presence that actually works for your business.
-            Get in touch and we'll put together a strategy for your brand.
+            Get in touch and I'll put together a strategy for your brand.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
@@ -363,7 +365,7 @@ const SocialMediaPage = () => (
               href="/contact/"
               className="btn-outline-navy px-8 py-4 text-base"
             >
-              Contact Us
+              Contact Me
             </a>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-8 text-sm text-muted-foreground font-body">

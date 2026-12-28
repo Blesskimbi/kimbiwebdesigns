@@ -18,7 +18,7 @@ const services = [
   {
     icon: CreditCard,
     title: "Payment Integration",
-    desc: "We integrate local and international payment gateways including Mobile Money (MTN, Orange), PayPal, Stripe, and bank transfer options for Cameroon and Africa.",
+    desc: "I integrate local and international payment gateways including Mobile Money (MTN, Orange), PayPal, Stripe, and bank transfer options for Cameroon and Africa.",
   },
   {
     icon: Smartphone,
@@ -28,12 +28,12 @@ const services = [
   {
     icon: Zap,
     title: "Performance Optimisation",
-    desc: "Slow stores lose customers. We optimise every page for speed. Fast load times mean more sales and better Google rankings.",
+    desc: "Slow stores lose customers. I optimise every page for speed. Fast load times mean more sales and better Google rankings.",
   },
   {
     icon: BarChart2,
     title: "E-commerce SEO",
-    desc: "Product pages, category pages, and site structure all optimised so your store ranks for the keywords your customers are searching. Paired with our full SEO services for maximum reach.",
+    desc: "Product pages, category pages, and site structure all optimised so your store ranks for the keywords your customers are searching. Paired with my full SEO services for maximum reach.",
   },
   {
     icon: Shield,
@@ -44,20 +44,20 @@ const services = [
 
 const reasons = [
   {
-    title: "We handle design, development, and SEO",
-    desc: "Most agencies hand you a store and leave. We deliver a complete package (design, development, product setup, and SEO) so you launch with everything ready.",
+    title: "I handle design, development, and SEO",
+    desc: "Most agencies hand you a store and leave. I deliver a complete package (design, development, product setup, and SEO) so you launch with everything ready.",
   },
   {
     title: "Real e-commerce experience",
-    desc: "We've rebuilt e-commerce stores for real businesses including Shopfluxx, turning basic pages into branded, high-converting online stores.",
+    desc: "I've rebuilt e-commerce stores for real businesses including Shopfluxx, turning basic pages into branded, high-converting online stores.",
   },
   {
     title: "Ongoing support after launch",
-    desc: "Launching is just the beginning. We offer post-launch support, training on how to manage your store, and ongoing optimisation to keep growing your revenue.",
+    desc: "Launching is just the beginning. I offer post-launch support, training on how to manage your store, and ongoing optimisation to keep growing your revenue.",
   },
   {
     title: "No lock-in, you own everything",
-    desc: "Your store, your code, your data. We don't lock you into proprietary systems. You own everything and can move or expand freely.",
+    desc: "Your store, your code, your data. I don't lock you into proprietary systems. You own everything and can move or expand freely.",
   },
 ];
 
@@ -100,7 +100,7 @@ const EcommerceWebsiteDesignPage = () => (
             <span className="text-gradient-primary">in Cameroon</span>
           </h1>
           <p className="text-muted-foreground font-body text-base md:text-xl max-w-2xl mx-auto leading-relaxed mb-8">
-            We build fast, beautiful online stores for businesses in Yaoundé, Douala, Buea,
+            I build fast, beautiful online stores for businesses in Yaoundé, Douala, Buea,
             and across Africa, with Mobile Money, PayPal, and Stripe integration built in
             from day one.
           </p>
@@ -116,19 +116,19 @@ const EcommerceWebsiteDesignPage = () => (
               href="/projects/"
               className="btn-outline-navy px-8 py-4 text-base"
             >
-              View Our Work
+              View My Work
             </a>
           </div>
         </section>
 
-        {/* ── What We Offer ─────────────────────────────────────────────────── */}
+        {/* ── What I Offer ─────────────────────────────────────────────────── */}
         <section className="max-w-6xl mx-auto px-6 mb-24">
           <div className="text-center mb-14">
             <span className="text-primary font-body text-sm tracking-widest uppercase mb-4 block">
-              What We Offer
+              What I Offer
             </span>
             <h2 className="heading-serif text-3xl md:text-5xl mb-4">
-              Our E-commerce Services
+              My E-commerce Services
             </h2>
             <p className="text-muted-foreground font-body max-w-xl mx-auto text-base leading-relaxed">
               Everything you need to launch and grow a profitable online store in Cameroon,
@@ -151,17 +151,17 @@ const EcommerceWebsiteDesignPage = () => (
           </div>
         </section>
 
-        {/* ── Why Us ────────────────────────────────────────────────────────── */}
+        {/* ── Why Me ────────────────────────────────────────────────────────── */}
         <section className="max-w-5xl mx-auto px-6 mb-24">
           <div className="text-center mb-14">
             <span className="text-primary font-body text-sm tracking-widest uppercase mb-4 block">
-              Why Us
+              Why Me
             </span>
             <h2 className="heading-serif text-3xl md:text-5xl mb-4">
-              Why Choose Our E-commerce Services?
+              Why Choose My E-commerce Services?
             </h2>
             <p className="text-muted-foreground font-body max-w-xl mx-auto">
-              Selling online in Cameroon has unique challenges. We've solved them before.
+              Selling online in Cameroon has unique challenges. I've solved them before.
             </p>
           </div>
           <div className="space-y-5">
@@ -216,8 +216,8 @@ const EcommerceWebsiteDesignPage = () => (
               for capturing the African market.
             </p>
             <p className="text-muted-foreground font-body leading-relaxed">
-              Your e-commerce store also needs strong SEO to be found. That's why we pair every
-              store build with our{" "}
+              Your e-commerce store also needs strong SEO to be found. That's why I pair every
+              store build with my{" "}
               <a href="/seo-company-in-cameroon/" className="text-primary hover:underline">
                 SEO services for Cameroon
               </a>{" "}

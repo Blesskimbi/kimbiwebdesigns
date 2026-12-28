@@ -13,7 +13,7 @@ const services = [
   {
     icon: Search,
     title: "Keyword Research & Strategy",
-    desc: "We identify the exact keywords your target customers search for in Cameroon and across Africa, then build your entire SEO strategy around them.",
+    desc: "I identify the exact keywords your target customers search for in Cameroon and across Africa, then build your entire SEO strategy around them.",
   },
   {
     icon: FileText,
@@ -23,17 +23,17 @@ const services = [
   {
     icon: Link2,
     title: "Link Building",
-    desc: "We build high-quality backlinks from relevant, authoritative websites to increase your domain authority and push your rankings higher.",
+    desc: "I build high-quality backlinks from relevant, authoritative websites to increase your domain authority and push your rankings higher.",
   },
   {
     icon: Globe,
     title: "Local SEO for Cameroon",
-    desc: "Dominate local search results in Yaoundé, Douala, Buea, and beyond. We optimise your Google Business Profile and local citations so customers find you first.",
+    desc: "Dominate local search results in Yaoundé, Douala, Buea, and beyond. I optimise your Google Business Profile and local citations so customers find you first.",
   },
   {
     icon: BarChart2,
     title: "Technical SEO Audits",
-    desc: "Site speed, Core Web Vitals, mobile-friendliness, crawlability. We fix the technical issues that stop Google from ranking your site.",
+    desc: "Site speed, Core Web Vitals, mobile-friendliness, crawlability. I fix the technical issues that stop Google from ranking your site.",
   },
   {
     icon: Star,
@@ -44,24 +44,24 @@ const services = [
 
 const reasons = [
   {
-    title: "We build the websites too",
-    desc: "Unlike agencies that only do SEO, we also design and develop websites. This means your SEO and site performance are handled together, with no miscommunication between teams.",
+    title: "I build the websites too",
+    desc: "Unlike agencies that only do SEO, I also design and develop websites. This means your SEO and site performance are handled together, with no miscommunication between teams.",
   },
   {
     title: "Real results in Cameroon",
-    desc: "We understand the Cameroonian and African digital market. We know which keywords your local audience actually searches and how to outrank competitors in your city.",
+    desc: "I understand the Cameroonian and African digital market. I know which keywords your local audience actually searches and how to outrank competitors in your city.",
   },
   {
     title: "Transparent reporting",
-    desc: "Monthly reports showing exactly where you rank, how much traffic you're getting, and what we're doing next. No jargon, no surprises.",
+    desc: "Monthly reports showing exactly where you rank, how much traffic you're getting, and what I'm doing next. No jargon, no surprises.",
   },
   {
     title: "50+ projects delivered",
-    desc: "From small businesses in Buea to e-commerce stores serving all of Africa, we've consistently delivered websites and SEO strategies that generate real results.",
+    desc: "From small businesses in Buea to e-commerce stores serving all of Africa, I've consistently delivered websites and SEO strategies that generate real results.",
   },
   {
     title: "Google-approved techniques only",
-    desc: "We use only white-hat, Google-compliant SEO methods. No risky shortcuts that could get your site penalised, just sustainable growth.",
+    desc: "I use only white-hat, Google-compliant SEO methods. No risky shortcuts that could get your site penalised, just sustainable growth.",
   },
 ];
 
@@ -104,7 +104,7 @@ const SeoCompanyPage = () => (
             in Cameroon
           </h1>
           <p className="text-muted-foreground font-body text-base md:text-xl max-w-2xl mx-auto leading-relaxed mb-8">
-            We help businesses in Yaoundé, Douala, Buea, and across Africa rank
+            I help businesses in Yaoundé, Douala, Buea, and across Africa rank
             higher on Google, attract more organic traffic, and convert visitors
             into paying clients, without relying on paid ads.
           </p>
@@ -125,14 +125,14 @@ const SeoCompanyPage = () => (
           </div>
         </section>
 
-        {/* ── What We Offer ─────────────────────────────────────────────────── */}
+        {/* ── What I Offer ─────────────────────────────────────────────────── */}
         <section className="max-w-6xl mx-auto px-6 mb-24">
           <div className="text-center mb-14">
             <span className="text-primary font-body text-sm tracking-widest uppercase mb-4 block">
-              What We Offer
+              What I Offer
             </span>
             <h2 className="heading-serif text-3xl md:text-5xl mb-4">
-              Our SEO Services
+              My SEO Services
             </h2>
             <p className="text-muted-foreground font-body max-w-xl mx-auto text-base leading-relaxed">
               A complete SEO service tailored for businesses in Cameroon and Africa, from
@@ -155,17 +155,17 @@ const SeoCompanyPage = () => (
           </div>
         </section>
 
-        {/* ── Why Us ────────────────────────────────────────────────────────── */}
+        {/* ── Why Me ────────────────────────────────────────────────────────── */}
         <section className="max-w-5xl mx-auto px-6 mb-24">
           <div className="text-center mb-14">
             <span className="text-primary font-body text-sm tracking-widest uppercase mb-4 block">
-              Why Us
+              Why Me
             </span>
             <h2 className="heading-serif text-3xl md:text-5xl mb-4">
-              Why Choose Our SEO Services?
+              Why Choose My SEO Services?
             </h2>
             <p className="text-muted-foreground font-body max-w-xl mx-auto">
-              There are many agencies claiming to do SEO in Cameroon. Here's what makes us different.
+              There are many agencies claiming to do SEO in Cameroon. Here's what makes me different.
             </p>
           </div>
           <div className="space-y-5">
@@ -198,7 +198,7 @@ const SeoCompanyPage = () => (
               between Yaoundé, Douala, and smaller cities.
             </p>
             <p className="text-muted-foreground font-body leading-relaxed mb-6">
-              We stay updated on how Google ranks content in the African market. Other
+              I stay updated on how Google ranks content in the African market. Other
               respected voices in the African web industry, such as{" "}
               <a
                 href="https://www.websitedesigner.ng/"
@@ -221,7 +221,7 @@ const SeoCompanyPage = () => (
               signals for businesses operating across the continent.
             </p>
             <p className="text-muted-foreground font-body leading-relaxed">
-              Our SEO work is always paired with{" "}
+              My SEO work is always paired with{" "}
               <a href="/services/" className="text-primary hover:underline">
                 professional web design
               </a>{" "}
@@ -269,7 +269,7 @@ const SeoCompanyPage = () => (
             Ready to rank on Google?
           </h2>
           <p className="text-muted-foreground font-body mb-8 leading-relaxed">
-            Get a free SEO audit for your website. We'll identify exactly what's
+            Get a free SEO audit for your website. I'll identify exactly what's
             holding you back and show you how to fix it.
           </p>
           <a

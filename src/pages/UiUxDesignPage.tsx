@@ -19,7 +19,7 @@ const services = [
   {
     icon: Search,
     title: "User Research & Discovery",
-    desc: "We start by understanding your users: their goals, frustrations, and behaviours. Interviews, competitor analysis, and user journey mapping inform every design decision.",
+    desc: "I start by understanding your users: their goals, frustrations, and behaviours. Interviews, competitor analysis, and user journey mapping inform every design decision.",
   },
   {
     icon: Layout,
@@ -39,7 +39,7 @@ const services = [
   {
     icon: TestTube,
     title: "Usability Testing",
-    desc: "We test designs with real users to identify friction points before development begins. Findings are fed directly back into the design to improve conversion and satisfaction.",
+    desc: "I test designs with real users to identify friction points before development begins. Findings are fed directly back into the design to improve conversion and satisfaction.",
   },
   {
     icon: FileCode,
@@ -51,19 +51,19 @@ const services = [
 const reasons = [
   {
     title: "Design that's grounded in user behaviour",
-    desc: "We don't design based on trends or personal taste. Every decision is backed by research, user goals, and conversion principles, so the product actually works for the people using it.",
+    desc: "I don't design based on trends or personal taste. Every decision is backed by research, user goals, and conversion principles, so the product actually works for the people using it.",
   },
   {
     title: "Pixel-perfect Figma files",
-    desc: "Our deliverables are production-ready. Clean, organised Figma files with auto-layout, named layers, and fully documented components that developers can use without guesswork.",
+    desc: "My deliverables are production-ready. Clean, organised Figma files with auto-layout, named layers, and fully documented components that developers can use without guesswork.",
   },
   {
     title: "Designs that developers can actually build",
-    desc: "Good design and feasible design aren't mutually exclusive. We design with implementation in mind, so there are no surprises in the handoff phase and no design compromises in the final product.",
+    desc: "Good design and feasible design aren't mutually exclusive. I design with implementation in mind, so there are no surprises in the handoff phase and no design compromises in the final product.",
   },
   {
     title: "Fast turnaround without sacrificing quality",
-    desc: "We move quickly. Most projects ship initial designs within 1 to 2 weeks. We achieve speed through clear scoping, structured processes, and focused communication, not by cutting corners.",
+    desc: "I move quickly. Most projects ship initial designs within 1 to 2 weeks. I achieve speed through clear scoping, structured processes, and focused communication, not by cutting corners.",
   },
 ];
 
@@ -164,7 +164,7 @@ const UiUxDesignPage = () => (
           </h1>
           <p className="text-muted-foreground font-body text-base md:text-xl max-w-2xl mx-auto leading-relaxed mb-8">
             User-centred design that looks stunning and works intuitively. From research
-            and wireframes to pixel-perfect Figma files, we design products that people
+            and wireframes to pixel-perfect Figma files, I design products that people
             actually enjoy using.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -186,14 +186,14 @@ const UiUxDesignPage = () => (
           </div>
         </section>
 
-        {/* ── What We Offer ─────────────────────────────────────────────────── */}
+        {/* ── What I Offer ─────────────────────────────────────────────────── */}
         <section className="max-w-6xl mx-auto px-6 mb-24">
           <div className="text-center mb-14">
             <span className="text-primary font-body text-sm tracking-widest uppercase mb-4 block">
-              What We Offer
+              What I Offer
             </span>
             <h2 className="heading-serif text-3xl md:text-5xl mb-4">
-              Our UI/UX Design Services
+              My UI/UX Design Services
             </h2>
             <p className="text-muted-foreground font-body max-w-xl mx-auto text-base leading-relaxed">
               From the first user interview to the final handoff file, a complete design
@@ -216,17 +216,17 @@ const UiUxDesignPage = () => (
           </div>
         </section>
 
-        {/* ── Why Us ────────────────────────────────────────────────────────── */}
+        {/* ── Why Me ────────────────────────────────────────────────────────── */}
         <section className="max-w-5xl mx-auto px-6 mb-24">
           <div className="text-center mb-14">
             <span className="text-primary font-body text-sm tracking-widest uppercase mb-4 block">
-              Why Us
+              Why Me
             </span>
             <h2 className="heading-serif text-3xl md:text-5xl mb-4">
-              Why Choose Our UI/UX Design?
+              Why Choose My UI/UX Design?
             </h2>
             <p className="text-muted-foreground font-body max-w-xl mx-auto">
-              Good design is more than aesthetics. Here's what makes our design work actually move the needle.
+              Good design is more than aesthetics. Here's what makes my design work actually move the needle.
             </p>
           </div>
           <div className="space-y-5">
@@ -364,7 +364,7 @@ const UiUxDesignPage = () => (
               href="/contact/"
               className="btn-outline-navy px-8 py-4 text-base"
             >
-              Contact Us
+              Contact Me
             </a>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-8 text-sm text-muted-foreground font-body">

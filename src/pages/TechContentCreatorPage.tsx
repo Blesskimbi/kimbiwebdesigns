@@ -45,14 +45,14 @@ const TechContentCreatorPage = () => (
       <title>Tech Content Creator in Cameroon | Bless Kimbi</title>
       <meta
         name="description"
-        content="Bless Kimbi makes short tech videos from Cameroon for an audience of about 13,000 on TikTok. See the topics and ways to collaborate."
+        content="Bless Kimbi makes short tech videos from Cameroon for an audience of 13,000+ on TikTok. See the topics and ways to collaborate."
       />
       <link rel="canonical" href="https://blesskimbi.com/tech-content-creator-cameroon/" />
       <meta name="robots" content="index, follow" />
       <meta property="og:title" content="Tech Content Creator in Cameroon | Bless Kimbi" />
       <meta
         property="og:description"
-        content="Short tech videos from Buea, Cameroon, for an audience of about 13,000 on TikTok. Topics, audience and ways to work together."
+        content="Short tech videos from Buea, Cameroon, for an audience of 13,000+ on TikTok. Topics, audience and ways to work together."
       />
       <meta property="og:url" content="https://blesskimbi.com/tech-content-creator-cameroon/" />
       <meta property="og:type" content="website" />
@@ -106,7 +106,8 @@ const TechContentCreatorPage = () => (
         <section className="max-w-3xl mx-auto px-6 mb-24">
           <h2 className="heading-serif text-2xl md:text-3xl mb-3">Where to follow me</h2>
           <p className="text-muted-foreground font-body leading-relaxed mb-6">
-            Figures as of {AUDIENCE_AS_OF}, rounded. TikTok is where most of the work happens.
+            Figures as of {AUDIENCE_AS_OF}, written as floors rather than exact counts. TikTok is
+            where most of the work happens.
           </p>
           {/* A table rather than four stat cards: these are four values of the
               same measure, which is what a table is for, and it is the shape an

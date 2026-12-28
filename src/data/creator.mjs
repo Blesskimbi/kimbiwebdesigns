@@ -6,20 +6,24 @@
  * page: follower counts go stale, and a page that states them has to be easy
  * to correct. One file, two numbers to change, no component touched.
  *
- * The counts came from the December 2026 audit and are Bless's own figures.
- * They are published as approximations on purpose: a precise "13,427" invites
- * someone to check it against a profile that changed yesterday, while "about
- * 13,000" stays true for months and reads as the honest estimate it is.
+ * The counts are Bless's own figures, confirmed 28 Dec 2026 (the audit's
+ * numbers were already out of date by then, which is the whole argument for
+ * keeping them in one file).
+ *
+ * Written as floors — "13,000+", "600+" — rather than precise counts. A
+ * precise "13,427" invites someone to check it against a profile that changed
+ * yesterday and find it wrong; a floor stays true as the account grows, which
+ * is the only direction it should be going.
  */
 
 /** When the figures below were last confirmed. Shown on the page. */
 export const AUDIENCE_AS_OF = "December 2026";
 
 export const AUDIENCE = [
-  { platform: "TikTok", handle: "@blesskimbi", followers: "about 13,000", key: "tiktok" },
-  { platform: "LinkedIn", handle: "Bless Kimbi", followers: "about 700", key: "linkedin" },
-  { platform: "Facebook", handle: "Buildwithkimbi", followers: "561", key: "facebook" },
-  { platform: "Instagram", handle: "@blesskimbi", followers: "500", key: "instagram" },
+  { platform: "TikTok", handle: "@blesskimbi", followers: "13,000+", key: "tiktok" },
+  { platform: "LinkedIn", handle: "Bless Kimbi", followers: "700+", key: "linkedin" },
+  { platform: "Facebook", handle: "Buildwithkimbi", followers: "600+", key: "facebook" },
+  { platform: "Instagram", handle: "@blesskimbi", followers: "300", key: "instagram" },
 ];
 
 /** What the videos are actually about. */
