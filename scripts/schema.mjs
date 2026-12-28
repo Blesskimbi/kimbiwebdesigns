@@ -463,7 +463,16 @@ export function blogSchemas({ path, title, description, image, imageSize, date, 
 }
 
 /** CreativeWork for one project route. */
-export function projectSchemas({ path, title, description, image, tags }) {
+export function projectSchemas({
+  path,
+  title,
+  description,
+  image,
+  tags,
+  liveUrl,
+  clientName,
+  completedDate,
+}) {
   const url = `${BASE}${path}`;
 
   return [
@@ -478,6 +487,19 @@ export function projectSchemas({ path, title, description, image, tags }) {
       ...(image ? { image } : {}),
       ...(tags?.length ? { keywords: tags.join(", ") } : {}),
       creator: provider,
+      // The projects table has carried these three all along and the page has
+      // rendered them for just as long, but the markup never mentioned them.
+      // They are the facts that distinguish a case study from a screenshot:
+      // the thing is live at an address anyone can open, it was made for a
+      // named client, and it was finished on a date.
+      //
+      // sameAs rather than url for the live site: url is already this page,
+      // and the deployed site is a different web page about the same work.
+      ...(liveUrl ? { sameAs: liveUrl } : {}),
+      ...(completedDate ? { dateCreated: completedDate } : {}),
+      ...(clientName
+        ? { about: { "@type": "Organization", name: clientName } }
+        : {}),
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
     },
   ];

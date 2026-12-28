@@ -95,6 +95,20 @@ function imageSize(url) {
   return null;
 }
 
+/**
+ * A project page <title> that fits.
+ *
+ * Returns "<name> | Web Design Project by Bless Kimbi" when that lands inside
+ * the 60 characters Google will show, and drops to "<name> | Project by Bless
+ * Kimbi" when it does not, so the project's own name is never the part that
+ * gets cut.
+ */
+const TITLE_LIMIT = 60;
+const projectTitle = (name) => {
+  const full = `${name} | Web Design Project by Bless Kimbi`;
+  return full.length <= TITLE_LIMIT ? full : `${name} | Project by Bless Kimbi`;
+};
+
 /** YYYY-MM-DD, which is what schema.org dates and <lastmod> both want. */
 const isoDate = (value) => {
   const d = new Date(value);
@@ -337,7 +351,7 @@ async function getProjectRoutes() {
   const supabase = createClient(url, key);
   const { data, error } = await supabase
     .from("projects")
-    .select("slug, title, description, cover_image, tags")
+    .select("slug, title, description, cover_image, tags, live_url, client_name, completed_date")
     .eq("hidden", false);
 
   if (error) {
@@ -353,7 +367,14 @@ async function getProjectRoutes() {
 
     return {
       path,
-      title: esc(`${p.title} | Web Design Project by Bless Kimbi`),
+      // Google truncates a <title> around 60 characters, and the suffix is 36
+      // of them. Two of the 33 projects overflowed — "New Havard Bilingual
+      // School" at 63 and "Kenya Gardens Landscaping" at 61 — losing the end of
+      // the line in results. Shortening the boilerplate rather than renaming
+      // the client fixes it: the full form keeps the "web design" keyword on
+      // the 31 titles it fits, and the short form takes over only where it
+      // would otherwise be cut off.
+      title: esc(projectTitle(p.title)),
       description: esc(p.description ?? ""),
       image,
       crumb: p.title,
@@ -363,6 +384,9 @@ async function getProjectRoutes() {
         description: p.description ?? "",
         image,
         tags: p.tags ?? [],
+        liveUrl: p.live_url ?? null,
+        clientName: p.client_name ?? null,
+        completedDate: p.completed_date ? isoDate(p.completed_date) : null,
       }),
       source: "supabase",
     };
