@@ -41,7 +41,16 @@ if (!existsSync(join(distDir, "index.html"))) {
 
 const cfg = JSON.parse(readFileSync(join(rootDir, "vercel.json"), "utf-8"));
 
-/** Vercel path patterns: ":param*" spans segments, ":param" spans one. */
+/**
+ * Vercel path patterns: ":param*" spans segments, ":param" spans one.
+ *
+ * Anchored exactly, with no optional trailing slash. An earlier version ended
+ * the pattern with "/?$" so a source matched the path with or without its
+ * trailing slash. Vercel does not do that, and the difference mattered: this
+ * script reported the blog redirect as firing while on the live edge it never
+ * did. A guard more permissive than the thing it guards is worse than no
+ * guard, because it converts an unverified change into a verified one.
+ */
 const toRegex = (source) =>
   new RegExp(
     "^" +
@@ -49,11 +58,26 @@ const toRegex = (source) =>
         .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
         .replace(/:[A-Za-z0-9_]+\*/g, ".*")
         .replace(/:[A-Za-z0-9_]+/g, "[^/]+") +
-      "/?$",
+      "$",
   );
 
+/**
+ * trailingSlash: true makes Vercel 308 an extension-less path to its slashed
+ * form BEFORE any redirect rule is evaluated. A redirect whose source lacks
+ * that slash is therefore matched against a path that no longer exists by the
+ * time the rules run, and silently never fires — which is exactly what
+ * happened to /blog/how-to-choose-web-designer-cameroon on the first preview.
+ */
+function normalise(path) {
+  if (!cfg.trailingSlash) return path;
+  if (path.endsWith("/")) return path;
+  // A final segment containing a dot is a file, not a route.
+  if (/\.[A-Za-z0-9]+$/.test(path.split("/").pop() ?? "")) return path;
+  return `${path}/`;
+}
+
 function resolveUrl(url) {
-  const path = url.split("?")[0];
+  const path = normalise(url.split("?")[0]);
 
   for (const r of cfg.redirects ?? []) {
     if (toRegex(r.source).test(path)) {
@@ -140,9 +164,29 @@ for (const url of MUST_REWRITE) {
 }
 
 for (const r of cfg.redirects ?? []) {
+  // Written in a form Vercel will never match. With trailingSlash: true the
+  // request is normalised before rules run, so a source without the slash is
+  // compared against a path that no longer exists and the rule is dead on
+  // arrival — no error, no warning, it simply never fires.
+  if (normalise(r.source) !== r.source) {
+    failures.push(
+      `${r.source} — redirect source needs a trailing slash under trailingSlash: true, ` +
+        `or it will never match (write "${normalise(r.source)}")`,
+    );
+    continue;
+  }
+
   const got = resolveUrl(r.source);
   if (got.status !== 308 && got.status !== 307) {
     failures.push(`${r.source} — declared as a redirect but resolves ${got.status}`);
+  }
+
+  // A destination that is itself going to be normalised costs an extra hop.
+  if (normalise(r.destination) !== r.destination) {
+    warnings.push(
+      `${r.source} — destination "${r.destination}" will be 308'd again to ` +
+        `"${normalise(r.destination)}"; name it directly to save a hop`,
+    );
   }
 }
 
