@@ -105,6 +105,7 @@ const MUST_200 = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
 const MUST_REWRITE = ["/dashboard/", "/dashboard/posts/"];
 
 const failures = [];
+const warnings = [];
 
 for (const url of MUST_404) {
   const r = resolveUrl(url);
@@ -113,9 +114,22 @@ for (const url of MUST_404) {
 
 for (const url of MUST_200) {
   const r = resolveUrl(url);
-  if (r.status !== 200) {
-    failures.push(`${url} — in the sitemap but resolves ${r.status} (${r.file ?? r.to})`);
+  if (r.status === 200) continue;
+
+  // A sitemap entry that redirects is untidy but not broken, and it is the
+  // expected state for a retired post between two deploys: the 301 has to ship
+  // before the post is unpublished, or the URL soft-404s in the gap. The
+  // sitemap keeps listing it until the database says it is no longer
+  // published, which is a separate step. Warn, do not fail — the first real
+  // build on Vercel hit exactly this and stopped a deploy that was fine.
+  if (r.status === 307 || r.status === 308) {
+    warnings.push(`${url} — still in the sitemap but redirects to ${r.to}`);
+    continue;
   }
+
+  // A sitemap entry that 404s is a different matter. That is a promise to
+  // Google that breaks when it is followed.
+  failures.push(`${url} — in the sitemap but resolves ${r.status} (${r.file ?? r.to})`);
 }
 
 for (const url of MUST_REWRITE) {
@@ -146,6 +160,11 @@ if (!/noindex/.test(served)) {
 
 /* ── Report ─────────────────────────────────────────────────────────────── */
 
+if (warnings.length > 0) {
+  console.warn(`[verify-routing] ${warnings.length} warning(s):`);
+  warnings.forEach((w) => console.warn(`  ⚠ ${w}`));
+}
+
 if (failures.length > 0) {
   console.error(`[verify-routing] ${failures.length} failure(s):`);
   failures.forEach((f) => console.error(`  ✗ ${f}`));
@@ -153,6 +172,7 @@ if (failures.length > 0) {
 }
 
 console.log(
-  `[verify-routing] OK — ${MUST_404.length} unknown URLs 404, ${MUST_200.length} sitemap URLs resolve, ` +
+  `[verify-routing] OK — ${MUST_404.length} unknown URLs 404, ` +
+    `${MUST_200.length - warnings.length}/${MUST_200.length} sitemap URLs serve a page, ` +
     `${MUST_REWRITE.length} dashboard paths reach the shell, ${(cfg.redirects ?? []).length} redirect(s) fire.`,
 );
