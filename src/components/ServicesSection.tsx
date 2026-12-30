@@ -56,7 +56,17 @@ const services = [
   },
 ];
 
-const ServicesSection = () => {
+/**
+ * `isPage` is set when this renders on /services/ rather than on the homepage.
+ *
+ * The section was written for the homepage and reused on the services page
+ * without adjustment, which produced two faults there. Its intro strip ends in
+ * a "Find Out More" link pointing at /services/, so on /services/ it linked to
+ * the page you were already reading. And its own H2 sat directly beneath that
+ * page's H1, giving the page two competing headings a few pixels apart, the
+ * second unrelated to the first.
+ */
+const ServicesSection = ({ isPage = false }: { isPage?: boolean }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -81,22 +91,34 @@ const ServicesSection = () => {
   return (
     <section ref={sectionRef} id="services" className="section-navy">
       <div className="max-w-6xl mx-auto">
-        {/* Text-editor line + divider, echoing the reference's intro strip */}
-        <div className="text-center mb-10">
-          <p className="text-muted-foreground font-body text-sm md:text-base">
-            I Serve My Clients&apos; Best Interests with the Best Digital Solutions.{" "}
-            <a href="/services/" className="text-primary font-semibold hover:underline underline-offset-4">
-              Find Out More
-            </a>
-          </p>
-          <div className="h-px bg-border w-full max-w-4xl mx-auto mt-8" />
-        </div>
+        {/* Text-editor line + divider, echoing the reference's intro strip.
+            Homepage only: on /services/ the "Find Out More" link pointed at
+            the page the reader was already on. */}
+        {!isPage && (
+          <div className="text-center mb-10">
+            <p className="text-muted-foreground font-body text-sm md:text-base">
+              I Serve My Clients&apos; Best Interests with the Best Digital Solutions.{" "}
+              <a href="/services/" className="text-primary font-semibold hover:underline underline-offset-4">
+                Find Out More
+              </a>
+            </p>
+            <div className="h-px bg-border w-full max-w-4xl mx-auto mt-8" />
+          </div>
+        )}
 
         <div ref={headingRef} className="text-center mb-14">
-          <span className="section-label">What I Do</span>
-          <h2 className="heading-serif text-3xl md:text-5xl mb-4">
-            I Believe in Building Strong Brands{" "}
-            <span className="text-gold">and Integrated Strategies</span>
+          <span className="section-label">{isPage ? "What's included" : "What I Do"}</span>
+          <h2 className={`heading-serif mb-4 ${isPage ? "text-2xl md:text-4xl" : "text-3xl md:text-5xl"}`}>
+            {isPage ? (
+              <>
+                Everything I build, <span className="text-gold">in one place</span>
+              </>
+            ) : (
+              <>
+                I Believe in Building Strong Brands{" "}
+                <span className="text-gold">and Integrated Strategies</span>
+              </>
+            )}
           </h2>
           <p className="text-muted-foreground text-base md:text-lg font-body max-w-2xl mx-auto">
             From web design and SEO to e-commerce and mobile apps, every service is

@@ -16,16 +16,16 @@ const Index = () => {
   return (
     <LenisSmoothScroll>
       <Helmet>
-        <title>Bless Kimbi | Full-Stack Developer &amp; Web Designer in Cameroon</title>
+        <title>Bless Kimbi | Full-Stack Developer &amp; Web Designer</title>
         <meta name="description" content="Bless Kimbi is a full-stack developer and web designer building websites, web apps and mobile apps for clients in Cameroon and worldwide." />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <link rel="canonical" href="https://blesskimbi.com/" />
-        <meta property="og:title" content="Bless Kimbi | Full-Stack Developer &amp; Web Designer in Cameroon" />
+        <meta property="og:title" content="Bless Kimbi | Full-Stack Developer &amp; Web Designer" />
         <meta property="og:description" content="Bless Kimbi is a full-stack developer and web designer in Cameroon building websites, web apps and mobile apps. Based in Buea." />
         <meta property="og:url" content="https://blesskimbi.com/" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://blesskimbi.com/og-image.png" />
-        <meta name="twitter:title" content="Bless Kimbi | Full-Stack Developer &amp; Web Designer in Cameroon" />
+        <meta name="twitter:title" content="Bless Kimbi | Full-Stack Developer &amp; Web Designer" />
         <meta name="twitter:description" content="Bless Kimbi is a full-stack developer and web designer in Cameroon building websites, web apps and mobile apps. Based in Buea." />
         <meta name="twitter:image" content="https://blesskimbi.com/og-image.png" />
       </Helmet>

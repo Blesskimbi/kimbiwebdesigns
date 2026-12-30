@@ -33,16 +33,20 @@ const ServicesPage = () => (
         <Navbar />
         <div className="relative min-h-screen bg-background overflow-x-clip">
             <div className="pt-20">
-                <div className="max-w-6xl mx-auto px-6 pt-12 pb-2 text-center">
+                {/* pb-2 left eight pixels between this heading and the dark
+                    section below it, so the H1 read as jammed against the band
+                    rather than introducing it. It needs room to be a title. */}
+                <div className="max-w-6xl mx-auto px-6 pt-12 pb-16 md:pb-20 text-center">
                     <span className="section-label">Services</span>
-                    <h1 className="heading-serif text-4xl md:text-6xl mb-4">
-                        Web Design <span className="text-gradient-primary">Services</span>
+                    <h1 className="heading-serif text-4xl sm:text-5xl md:text-6xl mb-5">
+                        Web Design &amp; <span className="text-gradient-primary">Development Services</span>
                     </h1>
-                    <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                        Professional web design, development, SEO, and mobile apps for businesses in Cameroon and Africa.
+                    <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-body leading-relaxed">
+                        Websites, online stores, web apps and mobile apps, with the SEO groundwork done
+                        during the build. For businesses and founders wherever they are.
                     </p>
                 </div>
-                <ServicesSection />
+                <ServicesSection isPage />
                 <CaseStudiesSection />
                 <PricingSection />
                 {/* Contextual links into the blog. See
