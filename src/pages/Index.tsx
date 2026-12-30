@@ -1,7 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import WhatIBuildSection from "@/components/WhatIBuildSection";
 import ServicesSection from "@/components/ServicesSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import ValuePropsSection from "@/components/ValuePropsSection";
@@ -18,7 +17,7 @@ const Index = () => {
     <LenisSmoothScroll>
       <Helmet>
         <title>Bless Kimbi | Full-Stack Developer &amp; Web Designer in Cameroon</title>
-        <meta name="description" content="Bless Kimbi is a full-stack developer and web designer in Cameroon building websites, web apps and mobile apps. Based in Buea." />
+        <meta name="description" content="Bless Kimbi is a full-stack developer and web designer building websites, web apps and mobile apps for clients in Cameroon and worldwide." />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <link rel="canonical" href="https://blesskimbi.com/" />
         <meta property="og:title" content="Bless Kimbi | Full-Stack Developer &amp; Web Designer in Cameroon" />
@@ -33,8 +32,6 @@ const Index = () => {
       <Navbar />
       <div className="relative min-h-screen bg-background overflow-x-clip">
         <HeroSection />
-        {/* The plain statement of what he does, before anything that sells it. */}
-        <WhatIBuildSection />
         <ServicesSection />
         <ProjectsSection />
         <ValuePropsSection />

@@ -201,9 +201,9 @@ const HeroSection = () => {
               </p>
 
               <p className="font-body text-muted-foreground text-[15px] md:text-base leading-relaxed mb-9 max-w-lg">
-                I&apos;m a full-stack developer and web designer based in Buea, Cameroon. I build
-                websites, web apps and mobile apps for businesses and founders in Cameroon and
-                abroad.
+                I&apos;m a full-stack developer and web designer. I build websites, web apps and
+                mobile apps for businesses and founders, from local shops to teams working across
+                several countries.
               </p>
 
               <div className="flex flex-wrap gap-3 items-center">

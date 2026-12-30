@@ -50,8 +50,8 @@ const DisclaimerPage = () => (
 
       <h2>Advertising disclosure</h2>
       <p>
-        <strong>The blog carries advertising served by Google AdSense.</strong> The rest of the
-        site does not.
+        <strong>No advertising currently runs on this site.</strong> If it returns it will be
+        served by Google AdSense on the blog only, and never on the rest of the site.
       </p>
       <ul>
         <li>

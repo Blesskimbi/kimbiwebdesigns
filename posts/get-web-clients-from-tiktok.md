@@ -24,8 +24,8 @@ tags:
 faqs:
   - a: >-
       No. Follower count and client count are only loosely related. A video that
-      reaches two hundred of the right people — business owners who need a
-      website — is worth more than one that reaches fifty thousand people who
+      reaches two hundred of the right people, business owners who need a
+      website, is worth more than one that reaches fifty thousand people who
       are there for entertainment. I had paying clients well before the
       follower number looked impressive to anyone.
     q: Do I need a lot of followers before TikTok brings in clients?
@@ -48,7 +48,7 @@ faqs:
     q: How long before it starts bringing in work?
   - a: >-
       Yes, as long as what you do can be shown. The method is not about TikTok
-      specifically — it is about demonstrating work publicly, answering real
+      specifically. It is about demonstrating work publicly, answering real
       questions, and making the next step obvious. Anything visual adapts
       directly. Anything that is not visual needs more thought about how to show
       a result rather than describe it.
@@ -81,13 +81,13 @@ The videos that bring in clients are not the ones about me. They are the ones ab
 
 The questions worth making videos about are the ones you already get asked. Why does my site look broken on a phone. Why am I not on Google. Why did the person who built my site disappear. What should this cost. Every one of those is a video, and every one of them is somebody's actual worry.
 
-One problem per video. The instinct is to cram in everything you know, and it is the wrong instinct — a video that covers six things is a video nobody finishes.
+One problem per video. The instinct is to cram in everything you know, and it is the wrong instinct. A video that covers six things is a video nobody finishes.
 
 ## Show the Work, Do Not Describe It
 
 A screen recording of a finished site explains more in fifteen seconds than a list of skills does in a minute.
 
-Open the site. Scroll it. Point at the thing that makes it work — the enquiry button that is always reachable, the page that loads before the spinner would have appeared, the product grid that still behaves on a narrow screen. Let people watch the thing being good rather than hearing you say it is good.
+Open the site. Scroll it. Point at the thing that makes it work: the enquiry button that is always reachable, the page that loads before the spinner would have appeared, the product grid that still behaves on a narrow screen. Let people watch the thing being good rather than hearing you say it is good.
 
 This is also the most honest form of marketing available to a developer. The work is either fast or it is not, and anyone can check.
 
@@ -97,7 +97,7 @@ End with one action. Not three.
 
 "Send me a message" works. "Follow me, check the link in bio, and comment your industry below" splits the attention of the one person who was about to get in touch, and you lose them to the choice.
 
-Keep a working link in your profile that goes somewhere useful. Mine goes to a page that collects everything — portfolio, services, WhatsApp — so there is exactly one address to remember and one tap to a conversation. What matters is not which tool you use but that the path from "I am interested" to "I have sent a message" is short enough to complete while standing in a queue.
+Keep a working link in your profile that goes somewhere useful. Mine collects the portfolio, services and WhatsApp in one place, so there is exactly one address to remember and one tap to a conversation. What matters is not which tool you use but that the path from "I am interested" to "I have sent a message" is short enough to complete while standing in a queue.
 
 ## Treat Every Comment as the Start of a Conversation
 
@@ -124,13 +124,13 @@ Stop trying to go viral. Reach is not the goal; the right two hundred people are
 And keep posting during busy project weeks. The gap between clients is exactly when you most need the pipeline, and it is created by the silence from a month earlier.
 
 <!-- TO ADD BEFORE PUBLISHING:
-     One real client story — who they were, which video they saw, what the
+     One real client story: who they were, which video they saw, what the
      project turned into, and what happened to their business afterwards. Get
      their permission in writing first, and ask whether they are happy to be
      named or would rather be "a restaurant in Buea".
      Plus two or three screenshots: a video's comments, a first message, or the
      before and after of a site. Deliberately left blank rather than filled with
-     a plausible example — an invented client story is the one thing that would
+     a plausible example. An invented client story is the one thing that would
      make the whole post worthless. -->
 
 ## If You Want to Talk About Your Own Site

@@ -114,7 +114,7 @@ Plenty of Cameroonian businesses have a beautiful website that nobody can find, 
 - Can you show me sites you built that rank on Google now?
 - Do you optimise for page speed?
 
-If the answers are confident but vague, the "SEO included" promise is empty. [Ahrefs' keyword research guide](https://ahrefs.com/blog/keyword-research/) explains what genuine keyword strategy looks like — use it to test whether someone really knows what they are talking about. For more on what proper SEO involves, read [web design services for African businesses](https://blesskimbi.com/blog/best-web-design-services-businesses-africa-2026/).
+If the answers are confident but vague, the "SEO included" promise is empty. [Ahrefs' keyword research guide](https://ahrefs.com/blog/keyword-research/) explains what genuine keyword strategy looks like. Use it to test whether someone really knows what they are talking about. For more on what proper SEO involves, read [web design services for African businesses](https://blesskimbi.com/blog/best-web-design-services-businesses-africa-2026/).
 
 ## Step 4: Understand the Contract and Ownership Terms
 
@@ -171,7 +171,7 @@ Run this before hiring anyone to build your website in Cameroon:
 Watch for these when evaluating anyone to build your site in Cameroon:
 
 - 🚩 **No portfolio, or refusal to show past work**
-- 🚩 **Promises that sound too good** — "a full website for 20,000 FCFA in 24 hours"
+- 🚩 **Promises that sound too good**: "a full website for 20,000 FCFA in 24 hours"
 - 🚩 **Asking for 100% payment upfront**
 - 🚩 **They own your domain, not you**
 - 🚩 **No written contract or proposal**
@@ -191,12 +191,12 @@ Here is a sample of websites I have delivered. Judge the quality for yourself:
 
 I am **Bless Kimbi**, a full-stack developer and web designer based in Buea, working with businesses across Cameroon and further afield. What you get:
 
-- **Full transparency** — a detailed proposal with itemised pricing
-- **Mobile-first development** — built for the phone and the connection your customers actually have
-- **SEO included** — on-page work as standard, during the build, not as an add-on afterwards
-- **You own everything** — domain, files and full access after launch
-- **Post-launch support** — I am still here when something needs changing
-- **A real portfolio** — live sites you can open and check
+- **Full transparency**: a detailed proposal with itemised pricing
+- **Mobile-first development**: built for the phone and the connection your customers actually have
+- **SEO included**: on-page work as standard, during the build, not as an add-on afterwards
+- **You own everything**: domain, files and full access after launch
+- **Post-launch support**: I am still here when something needs changing
+- **A real portfolio**: live sites you can open and check
 
 I also work alongside respected peers across the African web space. Developers like [Front to Back Dev](https://fronttobackdev.com/) are raising the standard for professional web development on the continent, and I hold myself to that same bar.
 
@@ -206,7 +206,7 @@ See the [services page](https://blesskimbi.com/services/) for the full detail, o
 
 With this checklist you can evaluate anyone confidently. But if you would rather skip the search and talk to someone directly, I am ready.
 
-**[Get in touch](https://blesskimbi.com/contact/)** — no pressure, transparent pricing, and a website your business can be proud of.
+**[Get in touch](https://blesskimbi.com/contact/)**. No pressure, transparent pricing, and a website your business can be proud of.
 
 ### Connect With Bless Kimbi
 

@@ -114,10 +114,11 @@ const TermsPage = () => (
 
       <h2>Advertising and links to other sites</h2>
       <p>
-        The blog carries advertising served by Google AdSense, and articles link to third-party
-        websites and tools. I do not control the ads that appear and I do not review the sites
-        linked to. Following an ad or a link is your decision, and whatever happens on the other
-        side is between you and that company. See the{" "}
+        No advertising currently runs on this site; if it returns it will be served by Google
+        AdSense on the blog only. Articles do link to third-party websites and tools. I do not
+        control any ads that may appear and I do not review the sites linked to. Following an ad or
+        a link is your decision, and whatever happens on the other side is between you and that
+        company. See the{" "}
         <Link to="/disclaimer/">disclaimer</Link> for more on this, and the{" "}
         <Link to="/privacy-policy/">privacy policy</Link> for what advertising cookies do.
       </p>

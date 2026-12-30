@@ -40,7 +40,7 @@ const services = [
   {
     icon: Server,
     title: "API & Backend Integration",
-    desc: "I connect your app to the backend, third-party APIs and databases it needs — authentication, payments including MTN MoMo and Orange Money, real-time data and push notifications.",
+    desc: "I connect your app to the backend, third-party APIs and databases it needs: authentication, payments including cards, PayPal and Mobile Money, real-time data and push notifications.",
   },
   {
     icon: Upload,
@@ -133,7 +133,7 @@ const pricingTiers = [
 const cameroonRealities = [
   {
     title: "Mobile Money, not just cards",
-    desc: "If your app takes payment, MTN Mobile Money and Orange Money are the default here and cards are the exception. Building card-first and adding MoMo later is the expensive way round.",
+    desc: "Cards are not how everyone pays. For a lot of markets Mobile Money, MTN MoMo and Orange Money among them, is the default rather than the alternative, and building card-first then adding it later is the expensive way round.",
   },
   {
     title: "Android first, and older Android",
@@ -186,9 +186,9 @@ const MobileAppPage = () => (
             <span className="text-gradient-primary">in Cameroon</span>
           </h1>
           <p className="text-muted-foreground font-body text-base md:text-xl max-w-2xl mx-auto leading-relaxed mb-8">
-            I build iOS and Android apps from Buea, Cameroon — one codebase with React Native or
-            Flutter, Mobile Money built in where you need it, and everything from the design to the
-            store listing handled in one place.
+            I build iOS and Android apps for businesses and founders worldwide. One codebase with
+            React Native or Flutter, the payment methods your customers actually use, and
+            everything from the design to the store listing handled in one place.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
@@ -251,11 +251,12 @@ const MobileAppPage = () => (
               Built for this market
             </span>
             <h2 className="heading-serif text-3xl md:text-5xl mb-4">
-              What building an app in Cameroon actually involves
+              The things most app projects get wrong
             </h2>
             <p className="text-muted-foreground font-body max-w-2xl mx-auto text-base leading-relaxed">
-              An app built for a European launch and an app built for Cameroonian users are not the
-              same product. These are the four things that change.
+              An app built on fast wifi and a new iPhone behaves differently in the hands of the
+              people who will actually use it. These four decide whether it gets installed and
+              kept.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 gap-6">

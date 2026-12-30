@@ -66,7 +66,7 @@ export const cities = [
       {
         slug: "docley",
         title: "Docley",
-        note: "An AI academic editor — a working web app rather than a brochure site, with diagnostics, pricing and sign-up.",
+        note: "An AI academic editor. A working web app rather than a brochure site, with diagnostics, pricing and sign-up.",
       },
     ],
     /** Why this city specifically. Three short points, city-specific. */
@@ -334,7 +334,7 @@ export const cities = [
       {
         slug: "tfc-sarl",
         title: "TFC SARL",
-        note: "An agriculture business site — the kind of trading operation that needs to look credible to a buyer who has never visited.",
+        note: "An agriculture business site, for the kind of trading operation that needs to look credible to a buyer who has never visited.",
       },
       {
         slug: "kenbiz-engineering",

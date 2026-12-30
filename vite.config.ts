@@ -31,7 +31,24 @@ export default defineConfig(({ mode }) => ({
           jpg: imageminWebp({ quality: 82 }),
           png: imageminWebp({ quality: 82 }),
         },
-        skipIfLargerThan: "optimized",
+        skipIfLargerThan: false,
+        // MUST stay false. The plugin's default is "optimized", and simply
+        // omitting this option does not disable it — parseOptions treats
+        // anything that is not `false` or a string as "optimized". It blanked
+        // five blog covers and two project covers in production.
+        //
+        // It does what it says: when the WebP comes out bigger than the
+        // optimised PNG, no WebP is written. Sensible on its own. But
+        // OptimisedImage renders <picture><source srcSet={`${src}.webp`}> for
+        // every local raster, and <picture> does not fall back to the <img>
+        // when the source it picked 404s — it renders nothing at all. So the
+        // five covers whose WebP would have been 2 to 5 kB larger simply did
+        // not appear on the blog.
+        //
+        // Always writing the twin makes the invariant OptimisedImage depends
+        // on actually true. The cost is a few kilobytes on a handful of
+        // images; the cost of the alternative was five invisible ones.
+        // scripts/verify-assets.mjs now fails the build if a twin is missing.
       },
     }),
   ].filter(Boolean),

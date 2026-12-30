@@ -112,12 +112,14 @@ const PrivacyPolicyPage = () => (
 
       <h3>Advertising</h3>
       <p>
-        <strong>Google AdSense serves ads on the blog only.</strong> The homepage, the service
-        pages, the portfolio and the contact page carry no ads and load no advertising code
-        whatsoever. That is enforced technically rather than promised: the ad script is loaded by
-        the article pages themselves rather than sitewide, so it cannot run anywhere else.
+        <strong>No ads currently run anywhere on this site.</strong> The ad units were removed
+        from the blog, so no advertising code loads on any page. If advertising returns it will be
+        Google AdSense and it will be confined to the blog, never the homepage, the service pages,
+        the portfolio or the contact page. That confinement is enforced technically rather than
+        promised: the ad script is loaded by the article pages themselves rather than sitewide, so
+        it cannot run anywhere else.
       </p>
-      <p>On the pages that do carry ads:</p>
+      <p>If and when ads do run on the blog:</p>
       <ul>
         <li>
           Google, as a third-party vendor, uses cookies to serve ads on this site. Google&apos;s
