@@ -27,3 +27,6 @@ videos/
 
 # Contains a real deploy hook URL — the .example template is the committed one
 supabase/migrations/set_deploy_hook.sql
+
+# Brainstorming mockups (superpowers visual companion)
+.superpowers/
